@@ -1,0 +1,175 @@
+<title>製造業導入 AI，政府補助怎麼拿</title><meta name="claude:viewport-fit-sides" content="cover"><meta name="packet-version" content="v1｜2026-12-15｜補助資訊整理，全部出自經濟部產業競爭力輔導團官網（2026-12-15 讀取），不是實測"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@300;500;700;900&family=IBM+Plex+Mono:wght@500&display=swap"><style>
+/* 版面：精裝手冊。墨綠封面配黃銅細線，內頁石色紙、明體標題、大號黃銅章節數字 */
+:root{--bg:#e8e6e1;--paper:#f7f6f2;--ink:#1d2421;--mut:#68706b;--line:#d9d5cc;--hair:#c9c2b2;
+--deep:#1f2d27;--on-deep:#ece6d8;--brass:#a8884f;--brass-ink:#7d6332;
+--warn-bg:#f3eadb;--warn:#9a5b22;--tip-bg:#e7ece6;--tip:#4c6b58;--code-bg:#1a2420;--code:#e3ded2;
+--display:"Noto Serif TC","Songti TC",serif;--body:"Noto Sans TC",-apple-system,"PingFang TC",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+--shadow:0 1px 2px #1d24210f,0 12px 32px -18px #1d242140}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1311;--paper:#161c19;--ink:#e6e1d6;--mut:#9a9f99;--line:#2a322e;--hair:#4a4636;
+--deep:#1b2722;--on-deep:#ece6d8;--brass:#c6a76b;--brass-ink:#d4b77d;--warn-bg:#2c2318;--warn:#d9a066;--tip-bg:#1a2620;--tip:#8fb39c;--code-bg:#0b0f0d;--code:#e3ded2;
+--shadow:0 1px 2px #0006,0 12px 32px -18px #000a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1311;--paper:#161c19;--ink:#e6e1d6;--mut:#9a9f99;--line:#2a322e;--hair:#4a4636;
+--deep:#1b2722;--on-deep:#ece6d8;--brass:#c6a76b;--brass-ink:#d4b77d;--warn-bg:#2c2318;--warn:#d9a066;--tip-bg:#1a2620;--tip:#8fb39c;--code-bg:#0b0f0d;--code:#e3ded2;
+--shadow:0 1px 2px #0006,0 12px 32px -18px #000a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.page{background:var(--paper);border-radius:3px;padding:52px 56px 48px;box-shadow:var(--shadow);min-width:0}
+/* 封面 */
+.cover{background:var(--deep);color:var(--on-deep);padding:20px;position:relative}
+.frame{border:1px solid var(--brass);padding:40px 38px 30px;position:relative}
+.frame::after{content:"";position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--brass) 45%,transparent);pointer-events:none}
+.brand{display:flex;justify-content:space-between;gap:12px;font:500 11px/1 var(--mono);letter-spacing:.28em;color:var(--brass);text-transform:uppercase}
+.cover h1{font:900 clamp(30px,5.6vw,46px)/1.3 var(--display);margin:56px 0 14px;letter-spacing:.02em;word-break:keep-all;overflow-wrap:anywhere}
+.cover .sub{font-size:16px;line-height:1.8;color:color-mix(in srgb,var(--on-deep) 78%,transparent);margin:0;max-width:34em}
+.rule{display:flex;align-items:center;gap:12px;margin:40px 0 6px;font:500 11px var(--mono);letter-spacing:.28em;color:var(--brass)}
+.rule::after{content:"";flex:1;height:1px;background:var(--brass);opacity:.6}
+.gets{list-style:none;padding:0;margin:0 0 30px}
+.gets li{display:grid;grid-template-columns:2.6em 1fr;align-items:baseline;padding:13px 0;border-bottom:1px solid color-mix(in srgb,var(--brass) 35%,transparent);font:700 17px/1.5 var(--display);letter-spacing:.02em}
+.gets b{font:500 12px var(--mono);color:var(--brass);letter-spacing:.1em}
+.route{font-size:13.5px;color:color-mix(in srgb,var(--on-deep) 70%,transparent);margin:0 0 26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;font:500 11.5px/1.6 var(--mono);letter-spacing:.06em;color:color-mix(in srgb,var(--on-deep) 62%,transparent);padding-top:16px;border-top:1px solid color-mix(in srgb,var(--brass) 35%,transparent)}
+.meta .kw{color:var(--brass)}
+/* 章節 */
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;align-items:end;padding-bottom:22px;margin-bottom:26px;border-bottom:1px solid var(--hair)}
+.num{grid-row:span 2;font:300 64px/0.9 var(--display);color:var(--brass);font-variant-numeric:lining-nums}
+.label{font:500 11.5px var(--mono);letter-spacing:.24em;color:var(--brass-ink)}
+h2{font:900 26px/1.4 var(--display);margin:0;letter-spacing:.02em;word-break:keep-all;overflow-wrap:anywhere}
+h3{font:700 18px/1.5 var(--display);margin:34px 0 10px;letter-spacing:.02em}
+p,li{max-width:38em}
+p{margin:0 0 14px}
+strong{font-weight:700;color:var(--ink);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--brass) 26%,transparent) 0)}
+.dl{display:inline-block;margin:6px 0;padding:12px 20px;border-radius:10px;background:var(--brass-ink);color:var(--paper,#fff)!important;text-decoration:none;font-weight:700;word-break:normal}
+a{color:var(--brass-ink);text-decoration-thickness:1px;text-underline-offset:3px;word-break:break-all}
+a:focus-visible,.cp:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+code{font:.86em var(--mono);background:color-mix(in srgb,var(--brass) 12%,transparent);padding:1px 6px;border-radius:2px;word-break:break-all}
+ul,ol{padding-left:1.4em}
+li{margin:4px 0}
+ol li::marker{font:500 .85em var(--mono);color:var(--brass-ink)}
+ul li::marker{color:var(--brass)}
+.code,.ai{position:relative;margin:18px 0;min-width:0}
+.code pre{background:var(--code-bg);color:var(--code);padding:20px 22px;border-radius:2px;overflow-x:auto;font:13px/1.7 var(--mono);margin:0}
+.ai{border-top:1px solid var(--brass);border-bottom:1px solid var(--brass);padding:34px 4px 18px;background:transparent}
+.ai::before{content:"直接跟 AI 說";position:absolute;top:12px;left:4px;font:500 11px var(--mono);color:var(--brass-ink);letter-spacing:.24em}
+.ai pre{margin:0;white-space:pre-wrap;font:500 16px/1.85 var(--display);color:var(--ink)}
+.cp{position:absolute;top:8px;right:6px;font:500 11px var(--mono);letter-spacing:.12em;border:1px solid var(--hair);background:var(--paper);color:var(--ink);border-radius:2px;padding:4px 12px;cursor:pointer}
+.cp:hover{border-color:var(--brass)}
+.code .cp{background:transparent;color:var(--code);border-color:#ffffff30;top:10px;right:10px}
+.box{padding:16px 20px;margin:18px 0;border-radius:2px}
+.box p{margin:4px 0}
+.warn{background:var(--warn-bg);box-shadow:inset 2px 0 var(--warn)}
+.tip{background:var(--tip-bg);box-shadow:inset 2px 0 var(--tip)}
+.test{background:transparent;border:1px dashed var(--brass);padding-top:34px;position:relative}
+.test::before{content:"我們的實測 · 待補";position:absolute;top:12px;left:20px;font:500 11px var(--mono);color:var(--brass-ink);letter-spacing:.24em}
+.test.done{border-style:solid}
+.test.done::before{content:"我們的實測"}
+.box img{display:block;margin:12px 0 4px;border:1px solid var(--hair)}
+.page img{cursor:zoom-in}
+.cap{display:block;font-size:12.5px;color:var(--mut);margin:0 0 6px}
+.zoom{position:fixed;inset:0;z-index:9;background:#000000e0;overflow:auto;padding:16px;cursor:zoom-out;display:flex}
+.zoom img{max-width:none;margin:auto;border-radius:2px}
+blockquote{margin:18px 0;padding:2px 0 2px 20px;border-left:1px solid var(--brass);color:var(--mut)}
+.tw{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.7}
+th,td{border-bottom:1px solid var(--line);padding:11px 12px;text-align:left;vertical-align:top}
+thead th{font:500 11px var(--mono);color:var(--brass-ink);letter-spacing:.18em;border-bottom:1px solid var(--ink)}
+td:first-child{font-weight:700}
+ul.check{list-style:none;padding-left:0}
+ul.check li{position:relative;padding-left:28px}
+ul.check li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:14px;border:1px solid var(--brass)}
+img{max-width:100%;border-radius:2px}
+.foot{text-align:center;color:var(--mut);font-size:12.5px;line-height:2;margin-top:18px;letter-spacing:.04em}
+.foot::before{content:"";display:block;width:40px;height:1px;background:var(--brass);margin:0 auto 18px}
+@media (max-width:640px){.page{padding:34px 22px 30px}.cover{padding:12px}.frame{padding:28px 20px 22px}.cover h1{margin-top:40px}.num{font-size:48px}h2{font-size:22px}}
+@media print{body{background:#fff;font-size:13.5px}.wrap{max-width:none;padding:0;display:block}.page{box-shadow:none;border-radius:0;margin:0;break-after:page;padding:30px 36px}
+.cp{display:none}.cover{min-height:96vh;display:flex}.frame{flex:1}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4;margin:10mm}}
+</style><main class="wrap"><section class="page cover"><div class="frame"><div class="brand"><span>試了再說 · Package</span></div><h1>製造業導入 AI，政府補助怎麼拿</h1><p class="sub">19+1 診斷、AI 工具最高 10 萬、人才培訓 12 萬：我們把經濟部官網讀完，整理成一份照著走的清單</p><div class="rule">留言拿到的這份有</div><ul class='gets'><li><b>①</b>錢怎麼算：診斷 19+1、AI 工具最高 10 萬、人才培訓 12 萬</li><li><b>②</b>申請 5 步驟、每步幾天、要先準備的文件</li><li><b>③</b>常見問題和怎麼分辨是不是詐騙</li></ul><p class="route">誰能申請 → 錢怎麼算 → 申請 5 步驟 → 要準備的文件 → 常見問題 → 怎麼確認不是詐騙</p><div class="meta"><span>10 分鐘看完</span></div></div></section><section class="page"><div class="head"><div class="num">01</div><div class="label">先講結論</div><h2>製造業導入 AI 工具，政府最高補 10 萬，2 位員工各上完 30 小時政府課程，再補 12 萬</h2></div><div class="box tip"><p>💡 <strong>國內登記的製造業，先自付 1 萬做 AI 診斷（政府出 19 萬），照診斷買 AI 工具最高補 10 萬，2 位員工各上完 30 小時政府課程，再補 12 萬。</strong></p></div>
+<h3>這到底是什麼補助？</h3>
+<ul><li><strong>經濟部「產業競爭力輔導團」的措施</strong>：官方說，行政院依「強化經濟社會及民生國安韌性特別條例」編列 460 億元支持產業轉型，經濟部把 AI、人才、金融、技術等輔導整合成一條龍服務。這份只講製造業導入 AI 的那三筆錢。</li><li><strong>誰可以申請</strong>：官方說「依法辦理公司登記、商業登記或有限合夥登記之製造業，皆可申請。前述有辦理公司登記者不含外國來臺分公司」。</li><li><strong>「19+1」是什麼</strong>：AI 診斷與輔導的費用，政府出 19 萬、企業出 1 萬（官網首頁「申請與審查流程」圖）。19 萬不會匯給你，是派輔導員到你工廠診斷的費用。</li></ul>
+<h3>為什麼我們整理這份？</h3>
+<ul><li><strong>Steven 打了一整天電話介紹這個補助，很多老闆聽到後面就覺得是詐騙</strong>。金額比較高、又是陌生電話，會懷疑很正常。</li><li>所以這份只放官網上寫的東西，每個數字都附官網出處，你可以自己點進去對。</li></ul>
+<h3>我要做哪幾件事？</h3>
+<ol><li><strong>上官網線上送件</strong>：在 eii.nat.gov.tw 填資料、上傳申請切結同意書。</li><li><strong>讓輔導員來診斷</strong>：收到媒合結果後跟輔導單位簽約、付 1 萬自籌款，輔導員到工廠看、寫建議報告。</li><li><strong>照報告買 AI 工具、派員工上課</strong>：工具和課程是兩筆補助，各自送文件申請。</li></ol>
+<h3>這幾個想法不對</h3>
+<ul><li><strong>「補 10 萬就是直接給我 10 萬」</strong>：不對。AI 工具要公司先自己付錢買，備齊發票等文件核銷，審過才撥進公司帳戶。最高 10 萬（未稅），超過的自己付。</li><li><strong>「隨便買一套 AI 軟體都能補」</strong>：不對。官方說，要補的工具要跟診斷報告的建議相符，而且在輔導團核定的 AI 工具清單（官網「AI 工具庫」）裡。</li><li><strong>「員工隨便上個課就有 12 萬」</strong>：不對。要先完成診斷和 AI 工具導入，員工上的要是指定的政府辦理課程，而且要完訓。</li></ul>
+<div class="box warn"><p>⚠️ 順序不能反：官方須知寫，補助的工具要對得上診斷報告的建議；還沒診斷就先買，買了可能補不到。順序看「② 申請 5 步驟」那章。</p></div></section><section class="page"><div class="head"><div class="num">02</div><div class="label">誰可以申請？</div><h2>國內登記的製造業，一家公司一案</h2></div><p>官方說「只要符合企業認定標準，在國內有公司或商業登記的業者皆可申請」。判斷不出來，官網要你打輔導團專線 <strong>0800-023-800</strong> 問。</p>
+<h3>AI 工具補助的資格（三項都要符合）</h3>
+<p>出自官網「檔案下載」的〈AI 工具補助申請須知〉：</p>
+<ul class="check"><li><strong>國內一般製造業</strong>：依法辦理公司登記，登記營業項目屬製造業。</li><li><strong>已參加輔導團的 AI 診斷</strong>：診斷報告的建議，就是之後買工具、申請補助的依據。</li><li><strong>實際付了 AI 工具的錢</strong>：拿到合法發票或收據，要保存好、掃描起來申請用。</li></ul>
+<h3>人才培訓 12 萬（官網叫「Coupon 補助」）多了這些條件</h3>
+<p>出自〈115 暨 116 年度 Coupon 補助申請須知〉：</p>
+<ul class="check"><li>製造業，三種認定方式符合一種就好：登記的營業項目有製造業、有工廠登記、或稅籍登記的行業代號屬製造業。</li><li>不是陸資投資企業、不是銀行拒絕往來戶、沒有解散或歇業。</li><li>3 年內沒有違反勞工、環境或身心障礙者權益保障相關法律且情節重大。</li><li>申請主體不能是分公司（本國設立和外國在臺設立的分公司都不行）。</li></ul>
+<div class="box tip"><p>💡 「Coupon」聽起來像折價券，但官網寫明「本補助無實體或電子票券」，就是直接撥一筆錢到公司帳戶。</p></div></section><section class="page"><div class="head"><div class="num">03</div><div class="label"></div><h2>① 錢怎麼算：診斷 19+1、AI 工具最高 10 萬、人才培訓 12 萬</h2></div><div class="box tip"><p>💡 <strong>能撥進公司帳戶的是兩筆：AI 工具最高 10 萬、人才培訓 12 萬，加起來最高 22 萬。診斷的 19 萬是政府付給輔導單位的，你出 1 萬。</strong></p></div>
+<div class='tw'><table><thead><tr><th>哪一筆</th><th>最高多少</th><th>你要先做到什麼</th><th>錢怎麼給</th></tr></thead><tbody><tr><td>AI 診斷與輔導（19+1）</td><td>政府出 19 萬，企業出 1 萬</td><td>官網線上送件，等輔導團發媒合結果</td><td>不是撥給你的錢。你跟輔導單位簽約，付 1 萬自籌款</td></tr><tr><td>AI 工具導入</td><td>每案最高 10 萬（未稅）</td><td>診斷報告有建議、工具在 AI 工具庫裡、公司先付錢買好裝好</td><td>核銷通過後撥進公司帳戶；超過 10 萬的部分自己付</td></tr><tr><td>AI 人才培訓（Coupon）</td><td>每家 12 萬（定額）</td><td>先完成診斷＋AI 工具導入，再讓員工完成指定課程，認列金額加起來滿 12 萬</td><td>單次申請、單次撥付，撥進公司帳戶</td></tr></tbody></table></div>
+<p>出處：診斷 19+1 和兩筆補助金額看官網首頁「申請與審查流程」圖；10 萬看〈導入 AI 工具申請補助作業須知〉頁面（「最高補助額度 NT$ 100,000」），「未稅」寫在〈AI 工具補助申請須知〉；12 萬看人培專區「申請 Coupon 補助」頁和〈Coupon 補助申請須知〉。</p>
+<h3>AI 工具 10 萬，買多少補多少？</h3>
+<ul><li><strong>補的是工具的購買費用</strong>，上限 10 萬（未稅）。官方說：發票金額超過 10 萬，補助還是 10 萬，超過的企業自己付。</li><li><strong>買的工具要對得上</strong>：要跟診斷報告寫的建議相符，而且在輔導團核定的工具清單裡。官網 FAQ 說「目前本網站 AI 工具庫所列出的工具皆可以導入」。</li><li>官網 FAQ 也寫了：「AI 工具的導入是必選項目」。輔導員會從七大措施挑你最急的先處理，但 AI 工具一定有。</li></ul>
+<h3>人才培訓 12 萬，要幾個人、上幾小時？</h3>
+<p>官方的算法是「認列」：每完成一種培訓算一筆錢，加起來<strong>滿 12 萬才能申請</strong>，申請到就是 12 萬整。</p>
+<div class='tw'><table><thead><tr><th>培訓方式</th><th>誰去上</th><th>每筆認列多少</th></tr></thead><tbody><tr><td>在職菁英（政府辦理培訓）</td><td>公司的在職員工，上 30 小時政府辦理的 AI 實作課程並完訓</td><td>每人（次）6 萬</td></tr><tr><td>AI 新秀</td><td>副學士以上、非在職的學員到公司實習</td><td>每 4 人月 6 萬</td></tr><tr><td>教育部新型專班</td><td>外國人才到公司實習，公司依法給津貼</td><td>每人每學期 6 萬</td></tr></tbody></table></div>
+<ul><li><strong>最常見的算法</strong>：派 2 位員工上完 30 小時政府課程，6 萬 × 2 人＝12 萬（官方須知的第一個範例）。所以最少要 2 個人，或 1 個人加一種別的方案。影片說的上完 30 小時撥 12 萬，就是 2 個人各上 30 小時。</li><li><strong>「人月」是什麼</strong>：1 個學員實習 1 個月＝1 人月。1 人實習 4 個月、或 2 人各 2 個月，都算 4 人月。</li><li><strong>要先完成 AI 工具採購</strong>：人培專區寫，要參加政府辦理培訓的企業，要「已完成…『措施一：AI 數位轉型』之 AI 工具採購」。</li><li><strong>要不要考試</strong>：官方須知寫的條件是「完訓」。怎樣算完訓（出席時數、考試、實作作業），以各課程的公告為準，報名前先問開課單位。</li><li><strong>課去哪找</strong>：官網首頁「人培專區」有課程表，寫了課名、開課單位、日期、縣市和聯絡人。</li><li><strong>要繳稅</strong>：官方須知寫「獲補助企業應依相關稅法規定自行申報並負擔相關稅捐」，報帳前先問你的會計。</li></ul>
+<div class="box tip"><p>💡 網路上看到「18 萬＋2 萬」？官網「檔案下載」裡 2025 年 7 月版的措施說明，有幾頁還寫 18 萬＋2 萬；官網首頁的流程圖和常見問題現在寫的是 19 萬＋1 萬。以官網首頁最新的為準，不確定就打 0800-023-800 問。</p></div>
+<h3>算一次給你看</h3>
+<p>假設一家工廠照診斷建議買了一套 15 萬（未稅）的 AI 工具，派 2 位員工上完政府課程：</p>
+<ul><li>診斷：公司付 1 萬。</li><li>AI 工具：補 10 萬，公司自己負擔 5 萬。</li><li>人才培訓：2 人 × 6 萬＝滿 12 萬，申請 12 萬。</li><li>撥進公司帳戶的合計 22 萬。公司要先墊錢、要讓 2 位員工撥出上課時間，這兩件事先想好。</li></ul></section><section class="page"><div class="head"><div class="num">04</div><div class="label"></div><h2>② 申請 5 步驟、每步幾天、要先準備的文件</h2></div><div class="box tip"><p>💡 <strong>官網流程圖：線上送件 5 天 → 審查派案 15 天 → 診斷 60 天＋工具導入 30 天 → 單據核銷 30 天 → 結案，輔導期限以 4 個月為原則。</strong></p></div>
+<p>以下每一步的天數照官網首頁「申請與審查流程」圖，細節照官網常見問題和兩份補助須知補上。</p>
+<h3>第 1 步：線上送件申請（5 天）</h3>
+<ol><li>打開 <a href="https://eii.nat.gov.tw/moeai-plus/" target="_blank" rel="noopener">官網</a>，按選單的「申請入口」（首頁「申請對象與資格說明」那塊也有「【製造業】申請入口」按鈕）。</li><li>線上填資料，上傳申請切結同意書（範本在官網「檔案下載」）。</li><li>已經在跟某個法人單位做輔導的，也要重新填。官方說 115 年起都要從這個官網入案，在問答流程裡備註是哪一家法人、哪位輔導員。</li></ol>
+<ul><li><strong>怎麼確認成功</strong>：官網首頁「申請對象與資格說明」那塊有「【製造業】查詢申請紀錄」，查得到就是送出去了。</li><li><strong>卡住怎麼辦</strong>：流程圖寫「補件須於 3 天內完成」，收到補件通知要趕快補。線上評量不知道怎麼填，官方說可以打單一窗口專線 0800-023-800，或找公司裡的人一起討論再填。</li></ul>
+<h3>第 2 步：資格審查與派案（15 天）</h3>
+<ol><li>官方說：資格審查後，主辦單位會主動聯繫，派輔導員訪視。</li><li>收到媒合結果後，公司跟輔導單位簽約、付 1 萬自籌款（官網 FAQ「公司要跟誰簽約？自籌款怎麼付？」）。</li></ol>
+<ul><li><strong>怎麼確認成功</strong>：官網 FAQ 說媒合法人單位後「約在 1 週內展開約訪」。</li><li><strong>卡住怎麼辦</strong>：超過時間還沒人聯絡，打 0800-023-800 問進度。</li></ul>
+<h3>第 3 步：導入輔導（訪視診斷 60 天＋AI 工具導入 30 天）</h3>
+<ol><li><strong>訪視診斷（60 天）</strong>：輔導員到工廠看，寫出「AI 導入與轉型建議報告」。官方建議請管理、會計、環安、人事、技術、產線的代表一起參加。</li><li><strong>AI 工具導入（30 天）</strong>：診斷有具體的工具建議時就可以開始買。照建議買好、裝好，輔導員協助導入。</li><li><strong>同時可以派員工上課</strong>：流程圖把「AI 人才培訓」放在這一步旁邊，員工從人培專區選課參加。</li></ol>
+<ul><li><strong>怎麼確認成功</strong>：拿到診斷報告，工具名稱寫在建議裡。</li><li><strong>卡住怎麼辦</strong>：想用的工具不在 AI 工具庫，官網 FAQ 說可以請工具商上架到產發署工業館、台灣雲市集或政府共同契約採購網，或聯絡官網列的窗口協助上架。</li></ul>
+<h3>第 4 步：單據核銷（30 天）</h3>
+<p><strong>AI 工具那筆</strong></p>
+<ol><li>備齊下一節「要先準備的文件」，上傳到官網會員中心（或官網公告的電子郵件、郵寄地址）。</li><li>等系統自動回覆或承辦窗口回信，就算送件成功。</li><li>官方說：文件審核和通知補件約 15 個工作日；核銷通過後，送達會計後 15 個工作日內撥款到公司帳戶。</li></ol>
+<ul><li><strong>卡住怎麼辦</strong>：文件有缺漏會通知限期補件，<strong>逾期沒補視同放棄</strong>。有問題寫信到 ai-office@itri.org.tw。</li></ul>
+<p><strong>人才培訓那筆（Coupon）</strong></p>
+<ol><li>員工完訓後到人培專區申請：用公司名義註冊帳號 → 填 AI 人才培育資料、按「提交審核」→ 核定後完成滿意度問卷、寄請款文件。</li><li>官方說：送出後 14 個工作日內完成書面審查；要補件的，收到通知後 14 個工作日內要補好，沒補完視為不符資格。</li><li>核定後填領據、辦好印花稅，把領據正本寄出，在系統填寄件編號。計畫管理單位收到領據確認無誤後，45 個工作日內撥款。</li></ol>
+<div class="box tip"><p>💡 官網〈導入 AI 工具申請補助作業須知〉頁面上方寫「送達會計後 15 日內」，同一頁內文寫「十五個工作日內」。我們照比較長的「工作日」抓時間。</p></div>
+<h3>第 5 步：結案（輔導期限以 4 個月為原則）</h3>
+<ul><li>官網 FAQ 說報告完成時間依公司狀況調整，「建議以不超過 4 個月完成輔導」。</li><li>結案後官方會請你回報 AI 工具導入後的成效。官方說這是關懷追蹤、「並非稽查性質」，但要配合提供資料，不然可能影響審核或撥款時程。</li></ul>
+<h3>什麼時候截止？</h3>
+<ul><li><strong>AI 工具補助</strong>：〈AI 工具補助申請須知〉（115 年 7 月版）寫受理到 <strong>116 年 9 月 30 日</strong>。</li><li><strong>人才培訓（Coupon）</strong>：線上申請截止 <strong>116 年 9 月 30 日（四）下午 5 點</strong>。</li><li><strong>診斷送件</strong>：官網沒有寫截止日，以官網最新公告為準。</li><li><strong>依官網公告，經費用完為止</strong>：Coupon 須知寫，補助額度提前用完的話，會提前停止受理並公告，不能用「還沒到截止日」要求受理。</li></ul>
+<h3>要先準備的文件</h3>
+<p><strong>送件前</strong></p>
+<ul class="check"><li>公司登記資料（統一編號、登記的營業項目），先確認屬製造業。</li><li>申請切結同意書：範本在官網「檔案下載」。官方範例提醒，之後補助證明上蓋的大小章要跟這份一樣。</li><li>這次想用 AI 解決的問題，先找管理、會計、產線等相關的人一起想（線上評量會問）。</li><li>做過 114 年 16+4 輔導的：準備好去年輔導了什麼，這次要說明哪裡不一樣（見「③ 常見問題」）。</li></ul>
+<p><strong>AI 工具核銷（官網「檔案下載」有附件範本和填寫範例）</strong></p>
+<ul class="check"><li>補助證明：填完整、蓋公司印鑑。</li><li>AI 工具會計憑證黏貼單：貼發票或收據影本，空白處寫「產業競爭力輔導團AI工具補助」，蓋公司大小章或負責人專章。</li><li>AI 工具授權證明：金鑰通知書、契約、訂購確認信等，要寫授權期間、授權對象是你們公司、使用說明。跟代理經銷商買的，另附經銷商有合法銷售權的證明。</li><li>供應商貨款電匯資料表：填的是<strong>你們公司自己的帳戶</strong>，蓋統一發票章，附存摺封面影本。官方範例寫戶名要跟發票上的買受人（你們公司）一樣；電匯費用會從撥款裡扣。</li></ul>
+<p><strong>人才培訓（Coupon）</strong></p>
+<ul class="check"><li>參訓員工的姓名、完訓證書流水號（在職菁英）。</li><li>公司銀行帳戶資料。</li><li>核定後：滿意度問卷、領據正本（要辦印花稅）。</li><li>參訓名冊、課程證明這些資料，官方要求至少保存 3 年。</li></ul>
+<p><strong>用什麼電腦送件</strong></p>
+<ul><li>官網寫建議用 Google Chrome 60 以上的瀏覽器，macOS 和 Windows 都可以。我們只用 Mac 讀過官網，Windows 沒試過送件。</li><li>切結書範本是 .odt 檔（開放文件格式），Word 和 Google 文件都能打開。</li></ul></section><section class="page"><div class="head"><div class="num">05</div><div class="label"></div><h2>③ 常見問題和怎麼分辨是不是詐騙</h2></div><h3>錢是先付，還是直接補？</h3>
+<p><strong>先付，再補。</strong> 三筆錢都一樣：</p>
+<ul><li><strong>診斷</strong>：收到媒合結果後簽約，付 1 萬自籌款（官網 FAQ）。</li><li><strong>AI 工具</strong>：官方須知寫「企業須實際支付 AI 工具購買費用」，拿發票核銷，通過後才撥進公司帳戶（最高 10 萬，未稅）。</li><li><strong>人才培訓</strong>：員工完訓後才能申請，核定、寄出領據後才撥款。</li><li>所以公司要先墊得出工具的錢。</li></ul>
+<h3>去年做過 16+4，今年還能申請嗎？</h3>
+<p><strong>可以，但同一個需求不能重複補助。</strong> 官網 FAQ 原意：申請時說明 114 年接受過的輔導內容，115 年的輔導員確認這次的問題、導入內容、預期成果跟前一案有實質差異，再由總團確認沒有重複補助才分案。前後是不同法人輔導的，也要做差異確認。</p>
+<p><a href="https://eii.nat.gov.tw/moeai-plus/#faq" target="_blank" rel="noopener">官網常見問題</a></p>
+<h3>同一家公司不同廠區，能各自申請嗎？</h3>
+<p><strong>不行，原則上一家公司一案。</strong> 官網 FAQ：「每間公司輔導 1 案為原則，相同公司不得接受重覆診斷輔導。」</p>
+<ul><li>子公司各有不同統編：可以各自申請，各一次。</li><li>母公司和分公司：以母公司為申請主體，診斷範圍可以跟輔導員討論怎麼規劃。</li></ul>
+<p><a href="https://eii.nat.gov.tw/moeai-plus/#faq" target="_blank" rel="noopener">官網常見問題</a></p>
+<h3>已經在申請別的政府補助，可以同時申請嗎？</h3>
+<p><strong>可以並行。</strong> 官網 FAQ：「申請本案診斷輔導不影響其他政府補助計畫申請，兩者可併行。」但同一筆 AI 工具支出，不能拿去跟別的政府計畫重複核銷，查到會撤銷補助、追回款項。</p>
+<p><a href="https://eii.nat.gov.tw/moeai-plus/#faq" target="_blank" rel="noopener">官網常見問題</a></p>
+<h3>怎麼分辨是不是詐騙？</h3>
+<div class="box warn"><p>⚠️ <strong>官網網址只認 eii.nat.gov.tw。</strong> 申請、查紀錄、下載表格都在這個網域底下，網址不是這個的，先不要填資料。</p></div>
+<ul><li><strong>官網自己也提醒有人冒用</strong>。首頁公告原文：「如收到疑似冒用計畫名義之不明郵件、簡訊或廣告，請務必審慎確認資訊來源」。</li><li><strong>人才培訓那邊的官方信件只從 @aiup.com.tw 寄</strong>。人培專區的安全提醒寫：「本計畫官方信件網域僅限 @aiup.com.tw！請勿輕信其餘不明『產業發展署』、『在職菁英』或『Coupon補助』之郵件與連結」。</li><li><strong>對一下順序</strong>：官網寫的是「線上送件 → 輔導團發出媒合結果 → 公司再跟輔導單位簽約、付自籌款」。照這個順序，有人在你送件之前就要你匯錢，或要你到別的網址填資料，先停下來打專線問。</li><li><strong>打官方電話確認</strong>：輔導團專線 0800-023-800、信箱 ai-office@itri.org.tw；人才培訓（Coupon）諮詢 (02)2579-2700、coupon@aiup.com.tw。這些都寫在官網頁尾和須知裡，自己從官網抄，不要用別人傳給你的號碼。</li><li><strong>我們也一樣</strong>：我們不是政府單位。不管是誰打給你講這個補助（包括我們），你都可以先上官網、打 0800-023-800 確認，再決定要不要往下談。</li></ul></section><section class="page"><div class="head"><div class="num">06</div><div class="label"></div><h2>想要人幫你評估、準備文件，私訊我們</h2></div><p>這份裡的每一條，都是從經濟部產業競爭力輔導團官網和兩份補助須知抄出來的，細節以官網最新公告為準。</p>
+<p>如果你看完還是不確定：</p>
+<ul><li>你們公司算不算製造業、符不符合資格</li><li>想用 AI 解決的問題，要怎麼跟輔導員講</li><li>核銷文件、切結書要怎麼準備</li></ul>
+<p><strong>想要人幫你評估、準備文件，私訊我們。</strong></p></section><section class="page"><div class="head"><div class="num">07</div><div class="label">出處</div><h2>全部是官網，可以自己點進去對</h2></div><ul><li><a href="https://eii.nat.gov.tw/moeai-plus/" target="_blank" rel="noopener">經濟部產業競爭力輔導團 官網首頁</a>：計畫簡介、申請對象與資格說明、申請與審查流程圖（19 萬＋1 萬、5 步驟天數、10 萬和 12 萬）、常見問題、冒用提醒、專線 0800-023-800</li><li><a href="https://eii.nat.gov.tw/moeai-plus/notice" target="_blank" rel="noopener">導入 AI 工具申請補助作業須知</a>：最高補助 NT$100,000、文件審核約 15 個工作日、撥款時程、核銷文件</li><li><a href="https://eii.nat.gov.tw/moeai-plus/#download" target="_blank" rel="noopener">官網檔案下載區</a>：〈AI 工具補助申請須知〉（115 年 7 月版：10 萬未稅、受理到 116 年 9 月 30 日）、附件範例和說明、申請切結書範本、措施說明</li><li><a href="https://eii.nat.gov.tw/moeai-plus/#faq" target="_blank" rel="noopener">官網常見問題</a>：16+4、不同廠區、子公司、母分公司、自籌款、可否併行其他補助</li><li><a href="https://eii.nat.gov.tw/aimfg/coupon" target="_blank" rel="noopener">人培專區：申請 Coupon 補助</a>：每家 12 萬、申請資格、申請流程、截止 116 年 9 月 30 日 17:00、@aiup.com.tw 安全提醒；頁面上可下載〈115 暨 116 年度 Coupon 補助申請須知〉（每人 6 萬認列、審查 14 個工作日、45 個工作日撥款、額度用完提前停止受理）</li><li><a href="https://eii.nat.gov.tw/aimfg/elite" target="_blank" rel="noopener">人培專區：在職菁英課程</a>：政府辦理培訓的企業資格（已完成 AI 工具採購）</li></ul>
+<p>我們在 2026-12-15 讀過以上頁面和文件。政府補助的內容會調整，送件前請以官網最新公告為準。</p></section><p class="foot">卡在哪一步，直接回到貼文留言，我們一則一則回。<br>試了再說｜原文和出處都附在裡面，引用請標示出處</p></main><script>document.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{const t=b.parentNode.querySelector('pre').innerText;
+const done=m=>{b.textContent=m;setTimeout(()=>b.textContent='複製',1500)};
+try{navigator.clipboard.writeText(t).then(()=>done('已複製'),()=>{sel(b);done('已選取，按複製')})}catch(e){sel(b);done('已選取，按複製')}});
+document.querySelectorAll('.page img').forEach(i=>i.onclick=()=>{const o=document.createElement('div');o.className='zoom';
+const z=document.createElement('img');z.src=i.src;z.alt=i.alt;o.append(z);o.onclick=()=>o.remove();document.body.append(o)});
+// 下載按鈕：直接打開 HTML 時照一般連結下載；claude.ai 網頁版改走它的 downloads 功能；
+// 被嵌在別的網站裡（例如 Notion 不允許框內下載）時，提示改點頁面上附的檔案
+let DL=null;if(window.claude&&claude.use)claude.use("downloads").then(d=>{DL=d},()=>{});
+document.querySelectorAll('a.dl').forEach(a=>a.onclick=e=>{if(!DL){if(window.top!==window){e.preventDefault();
+alert('這個頁面裡不能直接下載。請點頁面下方附的「'+a.getAttribute('download')+'」下載，或打開我們傳給你的 HTML 檔。')}return}e.preventDefault();
+fetch(a.href).then(r=>r.blob()).then(b=>DL.save({filename:a.getAttribute('download'),data:b})).catch(err=>{
+if(err&&err.code!=='declined')alert('這裡下載不了，請改用我們傳給你的檔案或 Notion 頁面')})});
+function sel(b){const r=document.createRange();r.selectNodeContents(b.parentNode.querySelector('pre'));const s=getSelection();s.removeAllRanges();s.addRange(r)}</script>
