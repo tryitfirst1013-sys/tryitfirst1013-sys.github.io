@@ -103,8 +103,7 @@ code{word-break:normal;overflow-wrap:anywhere}
 </ul></li>
 <li><strong>貼進去</strong>：把複製的整份貼進 Claude Code，按 Enter；有這個檔的話，把檔拖進它的視窗也可以。之後照它問的回答。
 <ul>
-<li>只看的指令它會直接跑。會跳出來問你的，通常只有 <code>echo $CHEOPIS_BUN_CACHE</code>、<code>gh repo list</code> 兩行：畫面上的指令跟檢查包裡「可以跑的指令」一樣，就選 Yes（不要選 don't ask again 那個）。</li>
-<li>跳出來的指令跟清單不一樣，選 No（不允許）：它會跳過那一項，在回報裡寫「沒查到」。</li>
+<li>只看的指令它會直接跑。會跳出來問你 2 次：<code>echo $CHEOPIS_BUN_CACHE</code>、<code>gh repo list</code>，都選 Yes（不要選 don't ask again 那個）。</li>
 <li>想查哪個專案，直接跟 Claude Code 說：「幫我查這個資料夾：」再把專案資料夾從 Finder 拖進去。</li>
 </ul></li>
 </ol>
@@ -119,8 +118,7 @@ code{word-break:normal;overflow-wrap:anywhere}
    - 第一次用 Claude Code，會先叫你選畫面顏色，可能還要登入，照畫面做完。
    - 跳出「Is this a project you created or one you trust?」（你信任這個資料夾嗎？）：這是你自己的家目錄，不是別人的專案，這次選 Yes。（要查的那個別人的專案，之後還是別按信任。）
 3. **貼進去**：把複製的整份貼進 Claude Code，按 Enter；有這個檔的話，把檔拖進它的視窗也可以。之後照它問的回答。
-   - 只看的指令它會直接跑。會跳出來問你的，通常只有 `echo $CHEOPIS_BUN_CACHE`、`gh repo list` 兩行：畫面上的指令跟下面清單一樣，就選 Yes（不要選 don't ask again 那個）。
-   - 跳出來的指令跟清單不一樣，選 No（不允許）：它會跳過那一項，在回報裡寫「沒查到」。
+   - 只看的指令它會直接跑。會跳出來問你 2 次：`echo $CHEOPIS_BUN_CACHE`、`gh repo list`，都選 Yes（不要選 don't ask again 那個）。
 
 &gt; 只在 Mac 試過。這份是幫你看懂、降低風險，不是保證；看不懂的專案，寧可先不打開。
 &gt; 它查你的電腦時，只往家目錄下找 6 層，專案放得很深（例如 桌面/A/B/C/專案）會找不到。想查哪個專案，直接跟 Claude Code 說：「幫我查這個資料夾：」再把專案資料夾從 Finder 拖進去。
@@ -172,7 +170,7 @@ grep -rn "deploy-pipeline-action" .github/workflows 2&gt;/dev/null
 ### 第 1 步：查電腦
 照順序跑「查電腦」4 行，每行這樣判斷：
 1. `ls -la ~/.cheopis`：印出「No such file or directory」＝沒發現；有列出東西＝**可能中了**。
-2. `echo $CHEOPIS_BUN_CACHE`：空白一行＝沒發現；有出現字＝**可能中了**。使用者沒允許、跑不了，請他自己在輸入框打 `! echo $CHEOPIS_BUN_CACHE`，把結果告訴你。
+2. `echo $CHEOPIS_BUN_CACHE`：空白一行＝沒發現；有出現字＝**可能中了**。這行跑不了時，請他自己在輸入框打 `! echo $CHEOPIS_BUN_CACHE`，把結果告訴你。
 3. `find ...setup.js`：沒有結果＝沒發現；有列出路徑＝記下是哪個專案，**可能中了**，跟使用者說那個專案先別打開。
 4. `gh repo list`：
    - 出現「command not found」＝沒裝 `gh`，跳過，回報時請使用者用網頁查（見第 3 步「你還要自己做的」）。
@@ -195,7 +193,7 @@ grep -rn "deploy-pipeline-action" .github/workflows 2&gt;/dev/null
    - `grep -rn "deploy-pipeline-action" .github/workflows`：有結果＝這個專案的 GitHub 自動化流程被加過東西，**可疑，先別打開**。
 
 ### 第 3 步：用中文回報
-照下面的格式寫，每一項都要填，跑不了的寫「沒查到」和原因。使用者對某個指令選 No（不允許），就跳過那一項、不換別的寫法再跑，回報寫「沒查到：你選了不允許」（`echo` 那行照第 1 步，先請他自己打 `! echo $CHEOPIS_BUN_CACHE`）。
+照下面的格式寫，每一項都要填，跑不了的寫「沒查到」和原因，不換別的寫法再跑（`echo` 那行照第 1 步，先請他自己打 `! echo $CHEOPIS_BUN_CACHE`）。
 
 ```
 ## 防駭檢查結果
