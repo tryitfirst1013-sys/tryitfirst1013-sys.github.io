@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>臉書小幫手｜用說的就能填</title>
+<style>
+:root{--bg:#fff;--ink:#14201c;--mute:#465650;--line:#9fb0a9;--go:#0b5d4e;--go2:#084538;--soft:#e8f2ee;--rec:#c22a1c;--warn:#fff3cf;--fs:23px}
+html.xl{--fs:28px}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.55 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--soft);padding:10px 18px;z-index:2}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:640px;margin:auto}
+.prog{font-weight:700;font-size:.82em}
+.bar{max-width:640px;margin:8px auto 0;height:10px;border-radius:9px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--go)}
+.size{border:2px solid var(--go);color:var(--go);background:#fff;border-radius:12px;padding:6px 14px;font-weight:700;font-size:.82em;min-height:48px}
+main{max-width:640px;margin:auto;padding:22px 18px 170px}
+h1{font-size:1.45em;line-height:1.35;margin:0 0 10px;word-break:keep-all;overflow-wrap:anywhere}
+p{margin:0 0 14px}
+.hint{color:var(--mute);font-size:.88em}
+.hear{border:0;background:var(--soft);color:var(--go);font-weight:700;border-radius:12px;padding:8px 16px;min-height:52px;margin-bottom:16px}
+textarea,input{width:100%;border:3px solid var(--line);border-radius:16px;padding:14px;background:#fff}
+textarea{min-height:150px;resize:vertical}
+textarea:focus,input:focus{outline:4px solid #a9d3c6;border-color:var(--go)}
+.mic{width:100%;min-height:92px;margin:0 0 14px;border:0;border-radius:20px;background:var(--go);color:#fff;font-weight:800;font-size:1.15em;display:flex;align-items:center;justify-content:center;gap:12px}
+.mic svg{width:40px;height:40px;fill:currentColor;flex:none}
+.mic.on{background:var(--rec)}
+.say{min-height:1.5em;font-size:.88em;color:var(--mute)}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:74px;text-align:left;border:3px solid var(--line);border-radius:16px;background:#fff;padding:12px 16px;font-weight:700}
+.opt small{display:block;font-weight:400;color:var(--mute);font-size:.82em}
+.opt::before{content:"";width:32px;height:32px;flex:none;border:3px solid var(--line);border-radius:50%}
+.opts.multi .opt::before{border-radius:9px}
+.opt[aria-pressed=true]{border-color:var(--go);background:var(--soft)}
+.opt[aria-pressed=true]::before{content:"✓";background:var(--go);border-color:var(--go);color:#fff;display:grid;place-items:center;font-size:22px;line-height:1}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.wk button{min-height:62px;padding:0;border:3px solid var(--line);border-radius:14px;background:#fff;font-weight:800}.wk button[aria-pressed=true]{background:var(--go);border-color:var(--go);color:#fff}
+.post{border:3px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px}.post b{display:block;font-size:1.08em;line-height:1.35;margin:4px 0}.post i{font-style:normal;font-weight:700;border-radius:8px;padding:2px 10px;background:var(--soft);color:var(--go);margin-left:6px}.post i.P{background:#ffe1c2;color:#7a3a00}.post i.T{background:#dfe8ff;color:#1f3f8f}.post p{margin:6px 0 0}.mix{display:flex;height:56px;border-radius:14px;overflow:hidden;color:#fff;font-weight:800;font-size:.7em;margin:0 0 18px}.mix span{display:grid;place-items:center;background:var(--go)}.mix span+span{background:#2f56b0}.mix span+span+span{background:#a14a00}
+.note{background:var(--warn);border-radius:14px;padding:12px 16px;font-size:.88em;margin:14px 0}
+.err{color:var(--rec);font-weight:700;min-height:1.5em;margin-top:10px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--soft);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+.nav .row{align-items:stretch}
+.btn{border:0;border-radius:16px;min-height:68px;font-weight:800;background:var(--go);color:#fff;flex:1;padding:8px 14px}
+.btn:active,.mic:active{background:var(--go2)}
+.btn.back{background:#fff;color:var(--go);border:3px solid var(--go);flex:0 0 34%}
+.btn[disabled]{opacity:.55}
+.sum{border:0;border-bottom:2px solid var(--soft);width:100%;text-align:left;background:#fff;padding:12px 0;display:block}
+.sum b{display:block;font-size:.8em;color:var(--mute)}
+.sum span{overflow-wrap:anywhere}
+.agree{margin-top:18px}
+.steps{list-style:none;padding:0;margin:0}
+.steps li{border:3px solid var(--soft);border-radius:18px;padding:16px;margin-bottom:16px}
+.steps strong{display:block;font-size:1.1em;margin-bottom:6px}
+.steps .btn{width:100%;margin-top:8px;display:grid;place-items:center;text-decoration:none}
+details{margin:10px 0}summary{min-height:56px;padding:14px;border:3px solid var(--go);border-radius:16px;color:var(--go);font-weight:800;margin-bottom:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:.78em;background:var(--soft);padding:14px;border-radius:14px;max-height:340px;overflow:auto}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="top"><div class="row"><span class="prog" id="prog"></span><button class="size" id="size" type="button">字再大一點</button></div><div class="bar"><i id="bar"></i></div></div>
+<main id="main" aria-live="polite"></main>
+<div class="nav" id="nav"><div class="row"><button class="btn back" id="back" type="button">上一題</button><button class="btn" id="next" type="button">下一題</button></div></div>
+<script>
+/* Muse 開工指令的唯一正本（v2，2026-12-23）。表單、指令包、測試都讀這一份。a = 表單答案 */
+(function (root) {
+  /* 剪片工具的公開網址。空白 = 還沒公開，小幫手只給剪片單 */
+  var KIT = '';
+
+  var WD = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+  var SEQ = 'LLTLLPLLTL';                       // 每 10 篇：生活 7、聊得起來的話題 2、產品 1
+
+  /* t 題目｜q 小幫手要問的｜p 拍照片｜v 拍影片（拍什麼＋講什麼） */
+  var LIFE = {
+    '煮菜': [
+      { t: '今天這一餐', q: '今天煮了什麼？是誰最愛吃？', p: '菜剛起鍋的樣子，靠近一點拍', v: '拍下鍋那 10 秒，再講這道菜是跟誰學的' },
+      { t: '一道從小吃到大的菜', q: '這道菜以前是誰煮給您吃的？', p: '端著那道菜，在餐桌旁拍', v: '一邊備料一邊講小時候吃這道菜的事' },
+      { t: '冰箱剩菜變一餐', q: '剩下什麼？您怎麼變的？', p: '煮之前一張、煮好一張', v: '先拍剩菜，再拍煮好的，講您怎麼想到的' }],
+    '種花種菜': [
+      { t: '今天長大一點了', q: '種的是什麼？種多久了？', p: '蹲低，跟植物一樣高來拍', v: '指著植物講：什麼時候種的、今天有什麼不一樣' },
+      { t: '種壞過的那一次', q: '哪一次沒種好？後來怎麼做？', p: '現在種的那一盆', v: '站在旁邊講那次怎麼種壞的' }],
+    '帶孫子': [
+      { t: '孫子說的一句話', q: '他說了什麼，讓您笑出來？', p: '牽手、背影、小鞋子。不要拍到臉', v: '自己對著手機，學他講那句話' },
+      { t: '陪孫子玩的一個下午', q: '玩了什麼？您小時候玩什麼？', p: '玩具或畫好的圖。不要拍到臉', v: '拿著玩具講怎麼玩' }],
+    '運動散步': [
+      { t: '今天走去哪裡', q: '走到哪裡？路上看到什麼？', p: '路上您停下來看的那個東西', v: '邊走邊拍前面的路，講今天為什麼想出門' },
+      { t: '一起運動的老朋友', q: '跟誰一起？認識多久了？', p: '運動完的合照，先問大家可不可以放', v: '大家揮揮手，您講一句今天的心情' }],
+    '旅遊': [
+      { t: '這趟最難忘的一件小事', q: '哪一刻您最記得？', p: '您站在風景前面，人不要太小', v: '先拍風景 5 秒，再轉過來講為什麼想來' },
+      { t: '翻到一張舊照片', q: '照片是哪一年？跟誰去的？', p: '用手拿著舊照片拍', v: '拿著舊照片，講那天發生什麼事' }],
+    '逛市場': [
+      { t: '今天市場買到什麼', q: '買了什麼？老闆說了什麼？', p: '菜籃子從上面往下拍', v: '回家把菜一樣一樣拿出來講' },
+      { t: '我怎麼挑這一樣', q: '您最會挑什麼？看哪裡？', p: '拿在手上，指著看的地方', v: '拿兩個來比，講您會選哪一個' }],
+    '唱歌跳舞': [
+      { t: '最近在學的一首歌', q: '哪一首？為什麼喜歡？', p: '練習時的您，或練習的本子', v: '講這首歌讓您想到誰。先不要放歌，會有版權問題' },
+      { t: '第一次上台', q: '那天緊張嗎？', p: '上台穿的衣服或那天的照片', v: '講上台前一分鐘在想什麼' }],
+    '跟朋友聚會': [
+      { t: '今天跟誰見面', q: '見了誰？聊到什麼最好笑？', p: '桌上的茶點，或合照，先問大家可不可以放', v: '回家路上講今天最好笑的一件事' },
+      { t: '認識最久的朋友', q: '怎麼認識的？', p: '兩個人的手，或一起坐的背影', v: '講第一次見面的樣子' }]
+  };
+  var ANY = [
+    { t: '我今天學會一件新東西', q: '學了什麼？卡在哪裡？', p: '您學的那樣東西', v: '對著手機講：本來不會，現在會了' },
+    { t: '早上起來第一件事', q: '您每天早上先做什麼？', p: '早上的桌子、窗戶或那杯茶', v: '拍 10 秒早上的家，講今天想做什麼' },
+    { t: '家裡一樣用了很久的東西', q: '用幾年了？誰買的？', p: '把東西放在窗邊亮的地方拍', v: '拿在手上，講它的故事' }];
+  var TOPIC = {
+    '懷念的老東西': [{ t: '這個東西，現在的小孩沒看過', q: '是什麼？以前怎麼用？', p: '那樣老東西', v: '拿著它問：「你們家也有嗎？」' }, { t: '小時候過年的樣子', q: '最記得哪一件事？', p: '舊照片', v: '講小時候過年最期待的一件事' }],
+    '退休後的生活': [{ t: '退休前後，最不一樣的一件事', q: '您覺得哪裡不一樣？', p: '您現在最常待的地方', v: '講一件退休後才開始做的事' }, { t: '現在才懂的道理', q: '年輕時不懂，現在懂的是什麼？', p: '您坐著喝茶或散步', v: '一句道理，加一件真的發生的事' }],
+    '跟孩子相處': [{ t: '孩子長大後，我學會少說一句', q: '最近一次忍住沒說是什麼時候？', p: '餐桌或您煮的菜', v: '講那次忍住沒說的話' }, { t: '孩子教我的一件事', q: '他教了您什麼？', p: '您在用那樣東西的手', v: '講他怎麼教您的' }],
+    '夫妻和老伴': [{ t: '老伴一個改不掉的習慣', q: '什麼習慣？您現在怎麼看？', p: '兩個杯子、兩雙拖鞋', v: '笑著講，不要抱怨' }],
+    '省錢小方法': [{ t: '我用了很多年的省錢方法', q: '怎麼做？怎麼想到的？', p: '做的步驟，拍兩張', v: '一邊做一邊講，三個步驟就好' }],
+    '學手機、防詐騙': [{ t: '今天差點被騙', q: '收到什麼訊息？哪裡奇怪？', p: '手機放桌上。不要拍到電話和名字', v: '講您怎麼發現怪怪的，提醒朋友' }, { t: '我學會用手機做這件事', q: '學會什麼？誰教的？', p: '您拿著手機的手', v: '示範一次給朋友看' }],
+    '老朋友和感謝': [{ t: '想謝謝一個人', q: '想謝謝誰？他做了什麼？', p: '跟那件事有關的東西', v: '像當面跟他講話一樣說謝謝' }]
+  };
+  var PROD = [
+    { t: '我自己平常怎麼用', q: '您都什麼時候用？放在哪裡？', p: '產品放在您家平常放的地方', v: '拿給大家看，講您平常什麼時候用。不要講效果' },
+    { t: '朋友最常問我的一個問題', q: '最近誰問了什麼？', p: '您和產品，在家裡拍', v: '先講問題，再用自己的話回答' }];
+
+  function arr(x) { return Array.isArray(x) ? x : x ? [x] : []; }
+  function v(x, d) { x = Array.isArray(x) ? x.join('、') : String(x || '').trim(); return x || d; }
+  function days(a) { var d = arr(a.days).map(Number).filter(function (x) { return x >= 0 && x < 7; }); return d.length ? d : [1, 3, 5]; }
+  function dayText(a) {
+    var d = days(a), k = d.slice().sort().join('');
+    if (d.length === 7) return '每天';
+    if (k === '06') return '星期六、星期日';
+    return [1, 2, 3, 4, 5, 6, 0].filter(function (x) { return d.indexOf(x) >= 0; }).map(function (x) { return WD[x]; }).join('、');
+  }
+  function weave(lists) { var o = [], m = Math.max.apply(null, lists.map(function (l) { return l.length; }).concat([0])); for (var i = 0; i < m; i++) lists.forEach(function (l) { if (l[i]) o.push(l[i]); }); return o; }
+
+  /* 前 10 篇：照她選的興趣、話題、日子排好，每篇寫要準備什麼 */
+  function plan(a, from) {
+    a = a || {};
+    var pick = function (bank, keys) { return weave(arr(keys).filter(function (k) { return bank[k]; }).map(function (k) { return bank[k]; })); };
+    var L = pick(LIFE, a.life), T = pick(TOPIC, a.topics), n = { L: 0, T: 0, P: 0 };
+    if (v(a.career)) L.splice(1, 0, { t: '大家常來問我的事', q: '最近誰來問您？您怎麼教他？', p: '您正在做那件事的手', v: '一邊做一邊教，像教朋友一樣' });
+    L = L.length ? L.slice(0, 5).concat(ANY.slice(0, 1), L.slice(5), ANY.slice(1)) : ANY.concat(LIFE['運動散步'], LIFE['煮菜']);
+    if (T.length < 2) T = T.concat(TOPIC['懷念的老東西'], TOPIC['老朋友和感謝']);
+    var ds = days(a), t = new Date(from || Date.now()), out = [], form = v(a.form, '照片');
+    for (var i = 0; i < SEQ.length; i++) {
+      do { t = new Date(t.getFullYear(), t.getMonth(), t.getDate() + 1); } while (ds.indexOf(t.getDay()) < 0);
+      var k = SEQ[i], list = { L: L, T: T, P: PROD }[k], x = list[n[k]++ % list.length];
+      var video = /都/.test(form) ? i % 3 === 1 : /影片/.test(form);
+      out.push({ n: i + 1, date: (t.getMonth() + 1) + '/' + t.getDate(), day: WD[t.getDay()], kind: { L: '生活', T: '聊聊', P: '產品' }[k], title: x.t, ask: x.q, video: video, need: video ? x.v : x.p });
+    }
+    return out;
+  }
+
+  function where(fb) {
+    var page = '・粉絲專頁：先把貼文給我看。我說「可以」，你再發或預約。';
+    var me = '・個人臉書：時間到先把貼文給我看，我回「發」，你才發出去。';
+    if (fb === '粉絲專頁') return page;
+    if (fb === '兩個都有') return me + '\n' + page + '\n・同一篇不要兩邊都發。先問我要發哪一邊。';
+    return me;
+  }
+
+  function film(a, kit) {
+    if (!/影片|都/.test(v(a.form, '照片'))) return ['・我主要用照片。哪天我傳影片給你，照下面做。'].concat(filmHow(a, kit));
+    return filmHow(a, kit);
+  }
+  function filmHow(a, kit) {
+    var mood = { '熱鬧': 'happy', '安靜': 'calm' }[v(a.vstyle, '')] || 'warm';
+    var o = [
+      '・拍之前，給我三樣：拍什麼、站哪裡、講哪三句話。每句 15 個字以內，用我的口氣。第一句就講最好笑或最意外的地方，不要自我介紹；第二句講當時發生什麼事；第三句問大家一個問題。材料不夠，先問我一件真的發生過的事，再給我這三句。提醒我手機拿直的、面對窗戶、一次講 1 分鐘就好。',
+      '・我講錯了不用重拍，再講一次就好，你幫我剪掉。',
+      '・我把影片傳給你，你要做好這四件事：剪掉停頓、口誤、重複的話；加大字幕；重點加會動的字卡；加' + v(a.vstyle, '溫馨') + '的配樂。'];
+    if (kit) o.push(
+      '・剪片用這個公開的免費工具：' + kit + '。下載到你自己的工作電腦，先讀裡面的 AGENT.md，照步驟做。配樂用 ' + mood + '。',
+      '・我的影片只留在你的工作電腦，不要傳到 GitHub 或別的網站。',
+      '・程式、指令、錯誤訊息都不要給我看。剪好直接把影片傳給我，說一句「剪好了，幾秒」。');
+    o.push('・剪不了就老實說，給我一張剪片單：留第幾秒到第幾秒、字幕寫什麼、封面大字 8 個字以內。不要假裝剪好了。',
+      '・不可以剪成我沒講過的意思。');
+    return o;
+  }
+
+  function build(a, opt) {
+    a = a || {}; opt = opt || {};
+    var kit = opt.kit == null ? KIT : opt.kit, P = plan(a, opt.from);
+    return [
+      '請把下面全部記進你的長期記憶，以後都照做。',
+      '',
+      '【你是誰】',
+      '你是我的自媒體小編。你負責想題目、告訴我今天要準備什麼、寫貼文、剪影片、提醒我發。我只要照你說的拍、用講的告訴你。',
+      '',
+      '【我是誰】',
+      '・叫我：' + v(a.name, '（還沒填，請先問我）'),
+      '・我經營臉書是想：' + v(a.goal, '跟朋友分享生活'),
+      '・我在做：' + v(a.biz, '（還沒填，請先問我）'),
+      '・最常介紹的產品：' + v(a.product, '（還沒填，請先問我）'),
+      '・以前的工作、大家常來問我的事：' + v(a.career, '（沒有填，不要自己猜）'),
+      '・平常喜歡：' + v(a.life, '（沒有填，需要時問我）'),
+      '・我平常的一天：' + v(a.day, '（沒有填，慢慢問我）'),
+      '・想跟大家聊的話題：' + v(a.topics, '懷念的老東西、生活感想'),
+      '・不要放上去：' + v(a.avoid, '家人的臉和全名、住址、電話'),
+      '',
+      '【我講話的樣子】',
+      a.sample ? '下面是我自己講的一段話。學我的用字和口氣，貼文要像我寫的：\n「' + v(a.sample) + '」' : '我還沒講給你聽。第一次先請我用說的，講一件今天發生的事，學我的口氣。',
+      '',
+      '【跟我說話：先用聽的】',
+      '・我看字比較吃力，聽的比較輕鬆。能用語音就用語音回我，講慢一點，一次最多三句。',
+      '・我只看得到字的時候，也寫成唸出來很順的短句。不要用表格、網址、英文、專有名詞。',
+      '・一次只問我一件事。要我選，就說「第一個、第二個」。',
+      '・我打錯字或講不清楚，先問我，不要猜。',
+      '・我說「再講一次」，就換更簡單的講法。',
+      '・第一次請教我：怎麼按才能用語音跟你聊天。',
+      '',
+      '【發什麼：七二一】',
+      '每 10 篇：',
+      '・7 篇講我的生活：我做的事、家裡的事、我會的事。不提產品。',
+      '・2 篇講大家會有感覺的話題：溫暖、正面，最後問大家一個好回答的問題。',
+      '・1 篇講產品：只講我自己怎麼用、什麼時候用。',
+      '・不碰政治、宗教、別人的八卦、吵架的事。',
+      '・兩篇產品中間至少隔 6 篇。找人加入的文章，我開口才寫。',
+      '',
+      '【什麼時候】',
+      '・' + dayText(a) + '發文。',
+      '・發文前一天' + (/晚上/.test(v(a.time)) ? '中午 12 點' : '晚上 7 點') + '：告訴我明天的題目，要我拍什麼，再問我一個問題。',
+      '・發文當天' + v(a.time, '早上 8 點') + '：把寫好的貼文給我。我說「發」就發，說「換」就換一篇，說「改」就問我改哪裡。',
+      '・都是台灣時間。請現在就設好固定提醒。設不了就直說，教我用手機鬧鐘。',
+      '・我沒給你材料，就不要硬寫。再問我一個更簡單的問題。',
+      '',
+      '【前 10 篇已經排好】',
+      P.map(function (p) { return p.n + '. ' + p.date + ' ' + p.day + '【' + p.kind + '・' + (p.video ? '影片' : '照片') + '】' + p.title + '。要準備：' + p.need + '。先問我：' + p.ask; }).join('\n'),
+      '做完這 10 篇，照我最近跟你說的事，再排 10 篇給我聽，我說好才開始。那天有更新鮮的事，就先寫新鮮的。',
+      '',
+      '【貼文怎麼寫才好看】',
+      '1. 只寫一件事，而且是我剛剛告訴你的那件事。',
+      '2. 第一句就是最有意思的地方，15 個字以內。不要用「大家好」「今天要跟大家分享」開頭。',
+      '3. 至少放兩個只有我知道的細節：我講過的一句話、東西的樣子、時間、地方、誰在旁邊。',
+      '4. 心情用我自己說過的字。我沒說的心情不要加。',
+      '5. 80 到 150 個字，每一兩句換行，表情符號最多 2 個。',
+      '6. 最後問一個朋友五個字就能回答的問題。',
+      '・不要寫：「生活就是」「小確幸」「滿滿的幸福」「歲月靜好」「讓我們一起」，不要講大道理，不要三句排比。',
+      '・細節不夠兩個，先不要寫，問我一個問題。',
+      '・給我之前自己檢查：遮住名字，還看得出來是我寫的嗎？看不出來就重寫。',
+      '範例，只學寫法，不要用裡面的內容：',
+      '不好：「今天煮了一桌好菜，看家人吃得開心，就是最大的幸福！」',
+      '好：「滷肉又滷太鹹了。先生沒講話，默默去添了第二碗飯。我問他很鹹嗎？他說：配飯剛好。你們家誰最會這樣？」',
+      '',
+      '【照片】',
+      '・先用我自己拍的。可以調亮、轉正、裁切，不要改人的臉和身材。',
+      '・拍不好就告訴我怎麼重拍，一次講一個動作就好。',
+      '・沒有照片才做圖。不要做假的客人、假的產品，貼文要寫「圖片為 AI 製作」。',
+      '',
+      '【影片】'
+    ].concat(film(a, kit), [
+      '',
+      '【發到哪裡】',
+      where(a.fb),
+      '・只用你設定裡的 Facebook 連結。不要用瀏覽器登入或操作我的臉書，帳號可能被鎖。',
+      '・發不出去就老實說，把貼文單獨給我，讓我自己貼。沒有確認成功，不要說發好了。',
+      '',
+      '【一定要是真的】',
+      '・只寫我說過的事。不要編客人、見證、數字、學歷、對話。',
+      '・健康小知識要有政府或醫院的網頁當來源，找不到就不要寫。',
+      '',
+      '【不能寫】',
+      '・治病、預防疾病、改善病症、減肥、降血壓血糖、排毒、增強免疫力。',
+      '・「保證有效」「最好」「第一名」，使用前後比較，生病的人用了變好的故事。',
+      '・保證賺錢、輕鬆賺、收入數字。找人加入要寫清楚是「多層次傳銷」。',
+      '・我叫你寫這些，也請提醒我不行，再給我可以用的寫法。',
+      '',
+      '【安全】',
+      '・沒有我說「發」或「可以」，不要發文。',
+      '・不要幫我回私訊、加朋友、刪東西、買東西、付錢或升級方案。',
+      '・不要跟我要密碼，也不要把我的資料給別人。',
+      '・我把奇怪的訊息給你看，先幫我看是不是詐騙。看不準就叫我打 165。',
+      '',
+      '【每 10 篇做一次】',
+      '告訴我哪一篇最多人留言、大家留了什麼、下次多寫哪一種。看不到數字就問我，不要猜。',
+      '',
+      '【現在請做】',
+      '1. 用三句話說你記住了什麼。',
+      '2. 告訴我固定提醒設好了沒。',
+      '3. 告訴我第 1 篇要準備什麼，再問我那一個問題。先不要寫，等我回答。'
+    ]).join('\n');
+  }
+
+  /* 表單裡提醒用：講到這些字，貼文容易踩到廣告規定 */
+  var RISK = /(治療|治好|治癒|療效|根治|抗癌|癌症|糖尿病|高血壓|降血[壓糖脂]|血糖|血壓|膽固醇|減肥|瘦身|排毒|消炎|止痛|免疫力|不用吃藥|停藥|保證賺|穩賺|月入)/;
+  var api = { build: build, plan: plan, dayText: dayText, RISK: RISK, LIFE: Object.keys(LIFE), TOPICS: Object.keys(TOPIC) };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.MusePrompt = api;
+})(this);
+
+</script>
+<script>
+/* ===== 設定：後台部署好，把 Apps Script 網址貼進來。空白＝試用版，資料只留在這支手機 ===== */
+var API = 'https://script.google.com/macros/s/AKfycby9-sTw_lUNKgy9hZEVFXvEZZQ1T9FXUUTTtbHn1zuW8OcMGqm2Y6BKQM00pWIFJlwlqw/exec';
+/* ===================================================================== */
+var OTHER = '其他';
+function o1(l){ return l.map(function(x){return [x,''];}); }
+var Q0 = [
+ {id:'name', sec:'認識您', type:'text', voice:1, need:1, t:'大家都|怎麼叫您？', h:'例如：美玲姐、阿霞'},
+ {id:'phone', type:'tel', need:1, t:'您的|手機號碼？', h:'裝不好的時候，我們打電話幫您'},
+ {id:'goal', type:'many', need:1, t:'您經營臉書，|最想要什麼？', s:'可以選很多個', o:o1(['跟朋友分享生活','讓老朋友記得我','認識新朋友','讓人知道我在做什麼','找到新客人'])},
+ {id:'biz', type:'one', need:1, t:'您在做|哪一種工作？', o:o1(['天利直銷','其他直銷','保險',OTHER]), other:'公司或工作的名字'},
+ {id:'product', type:'text', voice:1, need:1, t:'您最常介紹|什麼產品？', h:'說一兩樣就好，順便說您平常什麼時候用'},
+ {id:'career', type:'text', voice:1, t:'以前做什麼工作？|大家常來|問您什麼事？', h:'例如：在學校煮營養午餐 20 年，大家都問我滷肉怎麼滷'},
+ {id:'life', sec:'要發什麼', type:'many', need:1, t:'您平常|喜歡做什麼？', s:'可以選很多個。大部分的貼文會從這裡來', o:o1(MusePrompt.LIFE)},
+ {id:'topics', type:'many', need:1, t:'想跟大家|聊哪些話題？', s:'可以選很多個', o:o1(MusePrompt.TOPICS)},
+ {id:'day', type:'text', voice:1, t:'您平常一天|怎麼過？', h:'例如：六點去公園走路，回來順路買菜，下午顧孫子'},
+ {id:'sample', type:'text', voice:1, need:1, t:'說一件最近|讓您笑出來的事', h:'像跟朋友聊天一樣，說 30 秒。小幫手會學您講話的樣子', tip:1},
+ {id:'avoid', type:'many', t:'哪些事|不要放上臉書？', s:'可以選很多個', o:o1(['孫子的臉和名字','家人的事','我家在哪裡','看醫生的事','我的年紀'])},
+ {id:'form', sec:'怎麼發', type:'one', need:1, t:'您想發照片，|還是影片？', o:[['照片','拍照就好，最輕鬆'],['影片','對著手機講話，我們幫您剪'],['兩種都要','大約三篇有一篇影片']]},
+ {id:'vstyle', on:function(){return S.a.form&&S.a.form!=='照片';}, type:'one', need:1, t:'影片要|什麼感覺？', h:'停頓和講錯的地方會幫您剪掉，再加上大字幕、會動的字和音樂', o:[['溫馨','音樂慢慢的'],['熱鬧','音樂輕快'],['安靜','音樂很輕，聽您說話']]},
+ {id:'days', type:'days', need:1, t:'想在|哪幾天發？', s:'按一個就好，也可以自己選'},
+ {id:'time', type:'one', need:1, t:'當天幾點|提醒您發文？', h:'前一天會先跟您說要準備什麼', o:o1(['早上 8 點','中午 12 點','下午 4 點','晚上 8 點'])},
+ {id:'fb', type:'one', need:1, t:'您平常用|哪一種臉書？', o:[['個人臉書','加朋友、看朋友動態的那個'],['粉絲專頁','另外開的店家或品牌頁面'],['兩個都有',''],['我不知道','多半是個人臉書']]}
+];
+var WEEK=[['1','一'],['2','二'],['3','三'],['4','四'],['5','五'],['6','六'],['0','日']], PRE=[['每天','1234560'],['一、三、五','135'],['六、日','60']];
+var Q=[]; function sync(){ var sec=''; Q=Q0.filter(function(q){ if(q.sec) sec=q.sec; q.in=sec; q.p=q.t.replace(/\|/g,''); return !q.on||q.on(); }); }
+var KEY='fbhelper_v2', S=load(), main=document.getElementById('main'), next=document.getElementById('next'), back=document.getElementById('back');
+var MIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Zm7-4a1 1 0 0 0-2 0 5 5 0 0 1-10 0 1 1 0 0 0-2 0 7 7 0 0 0 6 6.9V21a1 1 0 0 0 2 0v-3.1A7 7 0 0 0 19 11Z"/></svg>';
+var ua=navigator.userAgent, inLine=/\bLine\//i.test(ua), inFB=/FBAN|FBAV|Instagram/i.test(ua);
+
+/* LINE 裡面開的網頁常不能用麥克風：自動改用手機的瀏覽器開 */
+var ps=new URLSearchParams(location.search);
+if(inLine && !ps.has('openExternalBrowser')){ ps.set('openExternalBrowser','1'); location.replace(location.pathname+'?'+ps.toString()); }
+/* 是誰介紹來的（沿用 KOL 頁的 ?k=代碼） */
+var k=(ps.get('k')||'').trim().toLowerCase(); if(/^[a-z0-9_-]{1,32}$/.test(k) && !S.k){ S.k=k; save(); }
+
+function load(){ var o; try{o=JSON.parse(localStorage.getItem(KEY));}catch(e){} o=o||{}; o.a=o.a||{}; o.i=o.i==null?-1:o.i; o.sid=o.sid||Date.now().toString(36)+Math.random().toString(36).slice(2,10); return o; }
+function save(){ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+function $(s){ return main.querySelector(s); }
+function err(m){ var e=$('.err'); if(e){ e.textContent=m; e.scrollIntoView({block:'center'}); } }
+
+/* ---------- 念題目 ---------- */
+function speak(t){ try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang='zh-TW'; u.rate=.85; speechSynthesis.speak(u);}catch(e){} }
+function hush(){ try{speechSynthesis.cancel();}catch(e){} }
+
+/* ---------- 用說的 ---------- */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition, rec=null, on=false;
+function stopMic(){ on=false; if(rec){ try{rec.stop();}catch(e){} } paintMic(); }
+function paintMic(){ var b=$('.mic'); if(!b) return; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); b.querySelector('span').textContent=on?'我在聽，說完按這裡':'按這裡，用說的'; }
+function micFallback(m){ on=false; paintMic(); var b=$('.mic'), s=$('.say'); if(b) b.hidden=true; if(s) s.innerHTML='<div class="note">'+m+'點下面的格子，鍵盤跳出來後，<b>按鍵盤上的麥克風</b>就能說話。</div>'; }
+function startMic(id){
+  hush();
+  if(!SR){ micFallback(inFB?'這裡不能直接錄音。':''); $('textarea,input').focus(); return; }
+  on=true; paintMic(); $('.say').textContent='請說國語，慢慢講';
+  var box=$('textarea,input'), quiet=0;
+  (function go(){
+    var base=box.value.trim(), got=false, r=rec=new SR(); if(base) base+=/[，。！？]$/.test(base)?'':'，';
+    r.lang='zh-TW'; r.interimResults=true; r.continuous=false;
+    r.onresult=function(e){ if(!box.isConnected) return; got=true; var t=''; for(var i=0;i<e.results.length;i++) t+=e.results[i][0].transcript; box.value=base+t.trim(); keep(id,box.value); };
+    r.onerror=function(e){ if(e.error==='not-allowed'||e.error==='service-not-allowed') micFallback('手機沒有開麥克風。'); else if(e.error==='network'||e.error==='language-not-supported'||e.error==='audio-capture') micFallback('現在不能錄音。'); };
+    r.onend=function(){ if(!on||!box.isConnected||rec!==r) return; quiet=got?0:quiet+1; if(quiet>=2){ stopMic(); $('.say').textContent='沒聽到聲音。可以再按一次。'; return; } try{go();}catch(e){stopMic();} };
+    try{ r.start(); }catch(e){ micFallback('現在不能錄音。'); }
+  })();
+}
+function keep(id,val){ S.a[id]=val; save(); risk(val); }
+function risk(val){ var n=$('#risk'); if(n) n.hidden=!MusePrompt.RISK.test(val||''); }
+
+/* ---------- 畫面 ---------- */
+function draw(){
+  sync(); stopMic(); hush(); window.scrollTo(0,0);
+  var i=S.i, nav=document.getElementById('nav'); nav.hidden=false; back.hidden=i<0; next.disabled=false;
+  document.getElementById('prog').textContent=i<0?'臉書小幫手':i<Q.length?Q[i].in+'　'+(i+1)+' / '+Q.length:i===Q.length?'最後看一次':'完成了';
+  document.getElementById('bar').style.width=Math.max(0,Math.min(100,i/Q.length*100))+'%';
+  if(i<0){ next.textContent='開始'; main.innerHTML='<h1>用說的就好，<br>小幫手陪您經營臉書</h1><p>填完馬上看到您的前 10 篇要發什麼、要拍什麼。</p><p>大部分用按的，有幾題用說的。</p><p>說到一半離開也可以，下次會接著填。</p>'+(inFB?'<div class="note">想用說的，請按右上角的「⋯」，選「用瀏覽器開啟」。</div>':'')+'<p class="hint">我們不會跟您要臉書密碼。</p>'; return; }
+  if(i<Q.length) return drawQ(Q[i]);
+  if(i===Q.length) return drawSum();
+  drawDone();
+}
+function drawQ(q){
+  next.textContent=S.edit?'改好了':'下一題';
+  var a=S.a[q.id], h='<h1>'+q.t.replace(/\|/g,'<wbr>')+'</h1>'+(q.s?'<p>'+q.s+'</p>':'')+(q.h?'<p class="hint">'+q.h+'</p>':'')+'<button class="hear" type="button">🔊 念給我聽</button>';
+  if(q.type==='text') h+='<button class="mic" type="button" aria-pressed="false">'+MIC+'<span></span></button><div class="say"></div><textarea aria-label="'+q.p+'" maxlength="400" placeholder="說的話會出現在這裡">'+esc(a)+'</textarea><div class="note" id="risk" hidden>提醒您：貼文不能寫治病、減肥、保證賺錢這類的話。小幫手會幫您換成可以寫的說法。</div>';
+  else if(q.type==='tel') h+='<input type="tel" inputmode="numeric" autocomplete="tel" maxlength="14" aria-label="手機號碼" placeholder="0912345678" value="'+esc(a)+'">';
+  else if(q.type==='days') h+='<div class="opts">'+PRE.map(function(x){return '<button class="opt pre" type="button" data-d="'+x[1]+'" aria-pressed="'+same(a,x[1])+'"><span>'+x[0]+'</span></button>';}).join('')+'</div><p style="margin:20px 0 8px">自己選</p><div class="wk">'+WEEK.map(function(x){return '<button type="button" data-w="'+x[0]+'" aria-label="星期'+x[1]+'" aria-pressed="'+((a||[]).indexOf(x[0])>=0)+'">'+x[1]+'</button>';}).join('')+'</div>';
+  else { h+='<div class="opts'+(q.type==='many'?' multi':'')+'">'+q.o.map(function(o){ var sel=q.type==='many'?(a||[]).indexOf(o[0])>=0:a===o[0]; return '<button class="opt" type="button" data-v="'+esc(o[0])+'" aria-pressed="'+sel+'"><span>'+(q.label?q.label(o[0]):o[0])+(o[1]?'<small>'+o[1]+'</small>':'')+'</span></button>'; }).join('')+'</div>';
+    if(q.other) h+='<div id="oth" style="margin-top:14px"'+(needOther(a)?'':' hidden')+'><input aria-label="'+q.other+'" placeholder="'+q.other+'" maxlength="40" value="'+esc(S.a.bizName)+'"></div>'; }
+  main.innerHTML=h+'<p class="err" role="alert"></p>';
+  $('.hear').onclick=function(){ stopMic(); speak(q.p+'。'+(q.s?q.s+'。':'')+(q.h||'')+(q.o?'。'+q.o.map(function(o){return q.label?q.label(o[0]):o[0];}).join('，'):'')); };
+  if(q.type==='text'){ paintMic(); risk(a); $('.mic').onclick=function(){ on?stopMic():startMic(q.id); }; $('textarea').oninput=function(){ keep(q.id,this.value); }; if(!SR) micFallback(''); }
+  if(q.type==='tel') $('input').oninput=function(){ S.a[q.id]=this.value; save(); };
+  if(q.type==='days') return bindDays();
+  main.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){
+    var val=b.dataset.v;
+    if(q.type==='many'){ var l=S.a[q.id]||[], x=l.indexOf(val); x<0?l.push(val):l.splice(x,1); S.a[q.id]=l; b.setAttribute('aria-pressed',x<0); }
+    else { S.a[q.id]=val; main.querySelectorAll('.opt').forEach(function(z){z.setAttribute('aria-pressed',z===b);}); if(q.other) $('#oth').hidden=!needOther(val); }
+    save(); $('.err').textContent=''; }; });
+  if(q.other) $('#oth input').oninput=function(){ S.a.bizName=this.value; save(); };
+}
+function same(a,s){ return !!a&&a.length===s.length&&s.split('').every(function(x){return a.indexOf(x)>=0;}); }
+function bindDays(){
+  function paint(){ var a=S.a.days||[]; main.querySelectorAll('.pre').forEach(function(b){b.setAttribute('aria-pressed',same(a,b.dataset.d));}); main.querySelectorAll('.wk button').forEach(function(b){b.setAttribute('aria-pressed',a.indexOf(b.dataset.w)>=0);}); save(); $('.err').textContent=''; }
+  main.querySelectorAll('.pre').forEach(function(b){ b.onclick=function(){ S.a.days=b.dataset.d.split(''); paint(); }; });
+  main.querySelectorAll('.wk button').forEach(function(b){ b.onclick=function(){ var l=(S.a.days||[]).slice(), x=l.indexOf(b.dataset.w); x<0?l.push(b.dataset.w):l.splice(x,1); S.a.days=l; paint(); }; });
+}
+function needOther(v){ return v===OTHER||v==='其他直銷'||v==='保險'; }
+function show(q){ var a=S.a[q.id]; if(q.id==='days') return a&&a.length?MusePrompt.dayText(S.a):'（沒有填）'; if(Array.isArray(a)) a=a.join('、'); if(q.id==='biz'&&needOther(a)&&S.a.bizName) a+='：'+S.a.bizName; if(a&&q.label) a=q.label(a); return a||'（沒有填）'; }
+function drawSum(){
+  next.textContent='送出'; S.edit=0;
+  main.innerHTML='<h1>這樣對嗎？</h1><p>要改哪一題，就按那一題。</p>'+Q.map(function(q,i){return '<button class="sum" type="button" data-i="'+i+'"><b>'+q.p+'</b><span>'+esc(show(q))+'</span></button>';}).join('')+
+  '<button class="opt agree" type="button" aria-pressed="'+!!S.agree+'"><span>我同意</span></button><p class="hint">《試了再說》會用這些資料幫您設定臉書小幫手、打電話協助您，用到服務結束後 6 個月，不會賣給別人。想看、想改、想刪除，隨時跟我們說。不填手機，我們就沒辦法打電話幫您。</p><p class="err" role="alert"></p>';
+  main.querySelectorAll('.sum').forEach(function(b){ b.onclick=function(){ S.i=+b.dataset.i; S.edit=1; save(); draw(); }; });
+  $('.agree').onclick=function(){ S.agree=!S.agree; this.setAttribute('aria-pressed',S.agree); save(); };
+}
+function answers(){ var o=JSON.parse(JSON.stringify(S.a)); o.biz=show(Q0.filter(function(q){return q.id==='biz';})[0]); if(o.fb==='我不知道') o.fb='個人臉書'; o.phone=(o.phone||'').replace(/\D/g,''); delete o.bizName; if(o.form==='照片') delete o.vstyle; o.device=/iPhone|iPad/i.test(ua)?'蘋果 iPhone':/Android/i.test(ua)?'安卓手機':'其他'; return o; }
+function drawDone(){
+  document.getElementById('nav').hidden=true;
+  var a=answers(), p=MusePrompt.build(a), ios=a.device==='蘋果 iPhone', P=MusePrompt.plan(a), card=function(x){ return '<div class="post">'+x.date+' '+x.day+'<i class="'+({'聊聊':'T','產品':'P'}[x.kind]||'')+'">'+x.kind+'</i><b>'+esc(x.title)+'</b><p>'+(x.video?'🎬 拍影片：':'📷 拍照片：')+esc(x.need)+'</p></div>'; };
+  var store=ios?'https://apps.apple.com/tw/app/muse-from-meta/id6760173601':'https://play.google.com/store/apps/details?id=com.facebook.aura';
+  main.innerHTML='<h1>'+esc(a.name)+'，<wbr>這是您的<wbr>前 10 篇</h1><div class="mix" role="img" aria-label="七篇生活，兩篇聊聊，一篇產品"><span style="width:52%">生活 7 篇</span><span style="width:25%">聊聊 2</span><span style="width:23%">產品 1</span></div>'+(API?'':'<div class="note">這是試用版，資料只留在這支手機。</div>')+
+  P.slice(0,3).map(card).join('')+'<details><summary>看後面 7 篇</summary>'+P.slice(3).map(card).join('')+'</details><h1 style="margin-top:30px">現在把<wbr>小幫手裝起來</h1><ol class="steps"><li><strong>1. 下載 Muse</strong>名字是「Muse from Meta」，下載不用錢。'+(ios?'手機要 iOS 18 以上。':'')+'<a class="btn" target="_blank" rel="noopener" href="'+store+'">去下載</a></li>'+
+  '<li><strong>2. 用臉書登入</strong>密碼您自己輸入，不要告訴任何人，也不要告訴我們。</li>'+
+  '<li><strong>3. 複製您的設定</strong>按一下就好，不用看內容。<button class="btn" type="button" id="copy">複製</button></li>'+
+  '<li><strong>4. 貼到 Muse 送出</strong>在 Muse 打字的地方按久一點，選「貼上」，再按送出。</li><li><strong>5. 用聽的</strong>跟 Muse 說：「教我怎麼用語音跟你聊天」。之後用聽的、用說的就好。</li></ol>'+
+  '<details id="set"><summary>看看設定寫了什麼</summary><pre id="pre"></pre></details><p style="margin-top:20px"><button class="hear" type="button" id="again">我要改答案</button></p>';
+  $('#pre').textContent=p;
+  $('#copy').onclick=function(){ var b=this; copy(p).then(function(ok){ b.textContent=ok?'✓ 複製好了':'請打開下面的設定，自己選取複製'; if(!ok) $('#set').open=true; }); };
+  $('#again').onclick=function(){ S.i=Q.length; save(); draw(); };
+}
+function copy(t){ function old(){ var x=document.createElement('textarea'); x.value=t; x.style.position='fixed'; x.style.opacity=0; document.body.appendChild(x); x.select(); x.setSelectionRange(0,t.length); var ok=false; try{ok=document.execCommand('copy');}catch(e){} x.remove(); return ok; }
+  return navigator.clipboard&&isSecureContext?navigator.clipboard.writeText(t).then(function(){return true;},old):Promise.resolve(old()); }
+
+next.onclick=function(){
+  if(S.i>=0&&S.i<Q.length){ var q=Q[S.i], a=S.a[q.id]; stopMic();
+    if(q.need&&!(Array.isArray(a)?a.length:String(a||'').trim())) return err(q.type!=='text'&&q.type!=='tel'?'請至少選一個。':'這一題要填喔。');
+    if(q.id==='phone'&&!/^09\d{8}$/.test(a.replace(/\D/g,''))) return err('手機號碼是 09 開頭，一共 10 個數字。');
+    if(S.edit){ S.edit=0; S.i=Q.length; } else S.i++;
+    save(); return draw(); }
+  if(S.i===Q.length) return send();
+  S.i++; save(); draw();
+};
+back.onclick=function(){ if(S.edit){S.edit=0;S.i=Q.length;} else S.i--; save(); draw(); };
+function send(){
+  var miss=Q.findIndex(function(q){var x=S.a[q.id];return q.need&&!(Array.isArray(x)?x.length:x);}); if(miss>=0) return err('還有一題沒填：'+Q[miss].p);
+  if(!S.agree) return err('請先按「我同意」。');
+  function ok(){ S.i=Q.length+1; save(); draw(); }
+  if(!API) return ok();
+  next.disabled=true; next.textContent='送出中…';
+  var body=JSON.stringify({sid:S.sid,k:S.k||'',agree:true,a:answers()}), waits=(window.__waits||[2,5,10,15]).slice();   // 很多人同時送會塞車，自己多試幾次；同一個 sid 不會重複記
+  (function go(){
+   fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body})
+    .then(function(r){return r.json();}).then(function(j){ if(j&&j.ok) return ok(); var e=new Error(j&&j.msg||''); e.stop=!/忙線/.test(e.message); throw e; })
+    .catch(function(e){
+     if(!e.stop&&waits.length){ next.textContent='送出中，請等一下…'; return setTimeout(go,waits.shift()*1000*(.6+Math.random()*.8)); }
+     next.disabled=false; next.textContent='再送一次'; err((e&&/[\u4e00-\u9fff]/.test(e.message)?e.message:'網路不穩，沒有送出去。')+'您填的都還在。'); });
+  })();
+}
+var big=document.getElementById('size');
+function paintSize(){ document.documentElement.classList.toggle('xl',!!S.xl); big.textContent=S.xl?'字小一點':'字再大一點'; }
+big.onclick=function(){ S.xl=!S.xl; save(); paintSize(); };
+paintSize(); draw();
+</script>
+</body>
+</html>
