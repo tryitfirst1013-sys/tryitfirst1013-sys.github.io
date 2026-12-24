@@ -374,20 +374,21 @@ var inApp=inLine||inFB||(isI&&/CriOS|FxiOS|EdgiOS|GSA\//.test(ua))||(isA&&/; wv\
 /* iPhone 的 App 內建瀏覽器看起來能錄，其實會被擋：網址列沒有 Version/Safari 的都算 */
 var webview=isI&&!/(Version\/[\d.]+.*Safari\/)|CriOS|FxiOS|EdgiOS/.test(ua); if(webview) inApp=true;
 var live=false, heard=false, dog=0, trace='';
-/* iPhone 的毛病（WebKit 321436，2026-12 還沒修）：錄音被 stop／abort 切斷後，下一次就收不到字，重新整理也沒用。
-   做法：iPhone 上不切斷，讓它自己停；每次開始前手機先念一句；再收不到就整份改用鍵盤的麥克風。 */
-var busy=null, ending=false, miss=0, kb=false;
-function canTalk(){ return !!SR&&!framed&&!webview; }
+/* iPhone 網頁內建的聽寫有毛病（WebKit 321436，2026-12 還沒修）：錄幾次就收不到字，重新整理也沒用，所以 iPhone 一律不用它。
+   cloud＝後台開通轉文字後，改成網頁自己錄音、送後台變成字。沒開通、或錄不了，就用鍵盤的麥克風（kb）。 */
+var cloud=false, kb=isI&&!framed;
+function canRec(){ return !framed&&!!(window.MediaRecorder&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia); }
+function useCloud(){ return cloud&&canRec()&&(isI||!SR); }
+if(API) try{ fetch(API).then(function(x){return x.json();}).then(function(j){ if(!j||!j.stt) return; cloud=true; if(!useCloud()) return; kb=false; if(!on&&(S.i<0||($('textarea')&&!$('textarea').value.trim()&&document.activeElement!==$('textarea')))) draw(); }).catch(function(){}); }catch(e){}
+function canTalk(){ return useCloud()||(!!SR&&!framed&&!webview); }
 /* 換到能錄音的瀏覽器：iPhone 開 Safari，安卓開 Chrome */
 function goBrowser(){
   var u=location.href.split('#')[0], bare=u.replace(/^https?:\/\//,'');
   location.href=isA?'intent://'+bare+'#Intent;scheme=https;package=com.android.chrome;end':'x-safari-'+u;
   setTimeout(function(){ if(document.hidden) return; var s=$('.say'); if(s) s.innerHTML='<div class="note">沒有跳過去嗎？按下面複製網址，再打開手機的「'+(isA?'Chrome':'Safari')+'」貼上。<div class="two"><button type="button" id="cpu">複製網址</button></div></div>'; var c=$('#cpu'); if(c) c.onclick=function(){ copy(u).then(function(ok){ c.textContent=ok?'✓ 複製好了':'複製不了，請長按網址複製'; }); }; },1800);
 }
-function clock(){ var b=$('.mic span'); if(b&&on&&ending){ b.textContent='等一下…'; return; } if(b&&on){ var n=Math.floor((Date.now()-t0)/1000); b.innerHTML=!live?'正在開麥克風…<small>手機有問，請按「允許」</small>':'說完，按這裡<small>我在聽 '+Math.floor(n/60)+':'+('0'+n%60).slice(-2)+'</small>'; } }
-function stopMic(){ on=false; ending=false; clearInterval(tick); clearInterval(dog); if(rec&&!isI){ try{rec.stop();}catch(e){} } paintMic(); }
-/* iPhone 按「說完」：不切斷，等它自己停（最多 5 秒） */
-function endMic(){ if(!isI||!busy) return stopMic(); if(ending) return; ending=true; clock(); $('.say').textContent='好，等它寫完。'; var r=busy; setTimeout(function(){ if(ending&&busy===r) stopMic(); },5000); }
+function clock(){ var b=$('.mic span'); if(b&&on){ var n=Math.floor((Date.now()-t0)/1000); b.innerHTML=!live?'正在開麥克風…<small>手機有問，請按「允許」</small>':'說完，按這裡<small>我在聽 '+Math.floor(n/60)+':'+('0'+n%60).slice(-2)+'</small>'; } }
+function stopMic(){ if(R) R.drop(); on=false; clearInterval(tick); clearInterval(dog); if(rec){ try{rec.stop();}catch(e){} } paintMic(); }
 function paintMic(){
   if(kb&&S.i>=0&&$('.mic')) return paintKb();
   var b=$('.mic'); if(!b) return; var box=$('textarea'), has=!!(box&&box.value.trim());
@@ -403,7 +404,7 @@ function paintKb(){
 }
 /* 沒錄到時：講清楚，給兩條路，附一行代碼方便截圖回報 */
 function micFallback(m,code){
-  var was=rec; on=false; clearInterval(tick); clearInterval(dog); ending=false; rec=null; if(!live) busy=null; if(!isI) try{ if(was) (was.abort||was.stop).call(was); }catch(e){}
+  var was=rec; on=false; clearInterval(tick); clearInterval(dog); rec=null; try{ if(was) (was.abort||was.stop).call(was); }catch(e){}
   var tryOut=S.i<0; typed=!tryOut; paintMic(); var s=$('.say'); if(!s) return;
   var v=(ua.match(/OS (\d+[_.]\d+)/)||ua.match(/Android (\d+)/)||[])[1]||'?', where=webview?'App內':/CriOS|Chrome/.test(ua)?'Chrome':isI?'Safari':'其他';
   s.innerHTML='<div class="note"><b>'+m+'</b><div class="two">'+(framed?'':'<button type="button" id="mout">用 '+(isA?'Chrome':'Safari')+' 打開再試</button>')+(tryOut?'':'<button type="button" id="mkey">用鍵盤的麥克風說</button>')+'</div>'+(tryOut?'<p>還是不行也能填：按「開始」，用鍵盤上的麥克風說。</p>':'<p>換瀏覽器要從第一題重填。</p>')+'<small>代碼：'+(code||'-')+'｜'+where+' '+v.replace('_','.')+'｜'+(trace||'沒反應')+'</small></div>';
@@ -418,7 +419,7 @@ function whyNot(e){
 }
 function startMic(id){
   if(kb&&S.i>=0){ paintMic(); $('textarea').focus(); return; }
-  hush(); trace='';
+  hush(); trace=''; if(useCloud()) return cloudMic(id);
   if(framed){ micFallback('這是預覽視窗，不能錄音。請用手機打開正式網頁。','預覽'); return; }
   if(webview) return goBrowser();
   if(!SR){ if(inApp) return goBrowser(); micFallback('這個瀏覽器不能錄音。','沒有錄音功能'); return; }
@@ -428,9 +429,9 @@ function startMic(id){
   /* 看門狗：麥克風沒開、或開了卻一個字都沒有，就停下來講明白，不讓人對著沒在錄的畫面一直說 */
   clearInterval(dog); dog=setInterval(function(){
     if(!on||!box.isConnected){ clearInterval(dog); return; }
-    if(ending||since===0) return;
     var n=Date.now()-since;
     if(!live&&n>W[0]) return heard?rest():micFallback('麥克風沒有打開，剛剛沒有錄到。','沒開');
+    if(live&&heard&&n>W[1]+2000) return rest();      // 說到一半斷掉、連結束都沒通知
     if(live&&!heard&&n>W[1]) return micFallback('麥克風開了，但是沒有收到您說的話。','沒字');
   },250);
   function rest(){ stopMic(); $('.say').textContent='先幫您停下來。還要說就再按一次。'; }
@@ -440,21 +441,58 @@ function startMic(id){
     r.lang='zh-TW'; r.interimResults=true; r.continuous=false;
     r.onstart=r.onaudiostart=function(){ if(rec!==r) return; if(!live){ live=true; since=Date.now(); mark('開'); if(!heard) t0=since; } clock(); };
     r.onspeechstart=function(){ if(rec===r) mark('聲'); };
-    r.onresult=function(e){ if(!box.isConnected||rec!==r) return; var t=''; for(var i=0;i<e.results.length;i++) t+=e.results[i][0].transcript; if(!t.trim()) return; got=heard=live=true; miss=0; box.value=(base+t.trim()).slice(0,400); box.scrollTop=box.scrollHeight; $('.say').textContent=id?'有聽到，繼續說':'✓ 有聽到！錄音可以用，按下面「開始」。'; if(id) keep(id,box.value); };
-    r.onerror=function(e){ if(rec!==r||!box.isConnected||!on) return; mark(e.error); if(isI&&e.error==='aborted'&&!got) return deaf(); if(e.error!=='no-speech'&&e.error!=='aborted') micFallback(whyNot(e.error),e.error); };
-    r.onend=function(){ if(busy===r) busy=null; if(!on||!box.isConnected||rec!==r) return; mark('停'); if(!id&&got) return stopMic();
-      if(isI){ if(got){ stopMic(); $('.say').textContent='✓ 記下來了。還要說，就再按一次。'; return; } if(++miss>1) return deaf(); stopMic(); $('.say').textContent='沒聽到聲音。靠近手機，再按一次。'; return; } quiet=got?0:quiet+1; if(quiet>=3) return heard?rest():micFallback('沒有收到您說的話。','三次沒字'); setTimeout(function(){ if(on&&rec===r){ live=false; since=Date.now(); go(); } },250); };
-    function begin(){ if(!on||rec!==r||!box.isConnected) return; since=Date.now(); busy=r; try{ r.start(); }catch(e){ busy=null; micFallback('麥克風沒有打開，剛剛沒有錄到。',e.name||'start'); } }
-    if(!isI) return begin();
-    /* iPhone：等上一段真的停了，念一句，再開始收音 */
-    since=0; var old=busy, w8=Date.now();
-    (function wait(){
-      if(old&&busy===old&&Date.now()-w8<3000){ setTimeout(wait,100); return; }
-      if(!on||rec!==r) return; var once=false; function f(){ if(!once){ once=true; begin(); } }
-      try{ var u=new SpeechSynthesisUtterance(box.value.trim()&&id?'請繼續說':'請說'); u.lang='zh-TW'; u.onend=u.onerror=f; window.__u=u; speechSynthesis.speak(u); setTimeout(f,2500); }catch(e){ f(); }
-    })();
+    r.onresult=function(e){ if(!box.isConnected||rec!==r) return; var t=''; for(var i=0;i<e.results.length;i++) t+=e.results[i][0].transcript; if(!t.trim()) return; got=heard=live=true; since=Date.now(); box.value=(base+t.trim()).slice(0,400); box.scrollTop=box.scrollHeight; $('.say').textContent=id?'有聽到，繼續說':'✓ 有聽到！錄音可以用，按下面「開始」。'; if(id) keep(id,box.value); };
+    r.onerror=function(e){ if(rec!==r||!box.isConnected) return; mark(e.error); if(e.error!=='no-speech'&&e.error!=='aborted') micFallback(whyNot(e.error),e.error); };
+    r.onend=function(){ if(!on||!box.isConnected||rec!==r) return; mark('停'); if(!id&&got) return stopMic(); quiet=got?0:quiet+1; if(quiet>=3) return heard?rest():micFallback('沒有收到您說的話。','三次沒字'); setTimeout(function(){ if(on&&rec===r){ live=false; since=Date.now(); go(); } },250); };
+    try{ r.start(); }catch(e){ micFallback('麥克風沒有打開，剛剛沒有錄到。',e.name||'start'); }
   })();
-  function deaf(){ if(id) kb=true; micFallback('這支手機的錄音卡住了，改用鍵盤的麥克風說。','iPhone卡住'); if(id){ $('.say').innerHTML=''; paintMic(); $('.mic').scrollIntoView({block:'center'}); } }
+}
+/* ---------- 網頁自己錄音 ---------- */
+var R=null;   // 正在錄的那一段
+function recOpen(done){   // done(錯誤, 聲音檔)
+  var me=R={chunks:[],ended:false}, max=window.__max||60000;
+  function fin(err){ if(me.ended) return; me.ended=true; clearTimeout(me.t); clearTimeout(me.t2); clearTimeout(me.t3); if(me.st) me.st.getTracks().forEach(function(t){t.stop();}); if(R===me) R=null; var b=new Blob(me.chunks,{type:(me.mr&&me.mr.mimeType)||'audio/mp4'}); done(err||(b.size<800?'沒聲音':''),b); }
+  me.stop=function(){ if(me.ended||me.closing) return; me.closing=true; try{ me.mr.requestData&&me.mr.state==='recording'&&me.mr.requestData(); me.mr.stop(); }catch(e){ return fin(); } me.t2=setTimeout(fin,2500); };   // 沒通知結束也照樣收尾
+  me.drop=function(){ me.ended=true; clearTimeout(me.t); try{me.mr.stop();}catch(e){} if(me.st) me.st.getTracks().forEach(function(t){t.stop();}); if(R===me) R=null; };
+  me.t3=setTimeout(function(){ if(!me.mr) fin('沒開'); },window.__openWait||20000);
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){
+    me.st=st; if(me.ended){ st.getTracks().forEach(function(t){t.stop();}); return; }
+    var type=['audio/mp4','audio/webm;codecs=opus','audio/webm'].filter(function(t){ return MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t); })[0], o={audioBitsPerSecond:32000}; if(type) o.mimeType=type;
+    var mr=me.mr=new MediaRecorder(st,o); mr.ondataavailable=function(e){ if(e.data&&e.data.size) me.chunks.push(e.data); }; mr.onstop=function(){ fin(); }; mr.onerror=function(){ fin(me.chunks.length?'':'錄音中斷'); };
+    st.getTracks()[0].onended=function(){ me.stop(); }; mr.start(1000); live=true; t0=Date.now(); clock(); me.t=setTimeout(me.stop,max);
+  }).catch(function(e){ fin(e&&e.name||'麥克風'); });
+}
+document.addEventListener('visibilitychange',function(){ if(document.hidden&&R&&R.mr) R.stop(); });
+function b64(blob){ return new Promise(function(ok,no){ var f=new FileReader(); f.onload=function(){ ok(String(f.result).split(',')[1]||''); }; f.onerror=no; f.readAsDataURL(blob); }); }
+function toText(blob){ return b64(blob).then(function(d){ var c=window.AbortController?new AbortController():null, t=setTimeout(function(){ c&&c.abort(); },window.__sttWait||45000);
+  return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},signal:c?c.signal:undefined,body:JSON.stringify({stt:1,sid:S.sid,mime:blob.type.split(';')[0],data:d})}).then(function(x){ return x.json(); }).then(function(j){ clearTimeout(t); if(!j.ok) throw new Error(j.msg||'轉文字失敗'); return String(j.text||'').trim(); },function(e){ clearTimeout(t); throw e; }); }); }
+function cloudMic(id){
+  on=true; live=false; t0=Date.now(); clearInterval(tick); tick=setInterval(clock,500); paintMic();
+  var box=$('textarea'), say=$('.say'), m=$('.mic'); say.textContent='慢慢講，中間停一下也沒關係。講完再按紅色按鈕。';
+  if(id) window.scrollTo(0,m.getBoundingClientRect().top+window.scrollY-document.querySelector('.top').offsetHeight-12);
+  recOpen(function(err,blob){
+    on=false; clearInterval(tick); if(!box.isConnected) return;
+    if(err==='沒聲音'){ paintMic(); say.textContent='沒聽到聲音。靠近手機，再按一次。'; return; }
+    if(err) return micFallback(err==='NotAllowedError'?whyNot('not-allowed'):'麥克風沒有打開，剛剛沒有錄到。',err);
+    send();
+    function send(){
+      paintMic(); m.disabled=true; m.querySelector('span').textContent='正在寫成字…'; say.textContent='錄好了，等幾秒鐘。'; next.disabled=true;
+      toText(blob).then(function(t){ next.disabled=false; if(!box.isConnected) return; m.disabled=false;
+        if(!t){ paintMic(); say.textContent='沒聽清楚。靠近手機，再說一次。'; return; }
+        var v=box.value.trim(); if(v&&!/[，。！？]$/.test(v)) v+='，'; box.value=(v+t).slice(0,400); if(id) keep(id,box.value); paintMic(); say.textContent=id?'✓ 記下來了。還要說，就再按一次。':'✓ 有聽到！錄音可以用，按下面「開始」。';
+      }).catch(function(){ next.disabled=false; if(!box.isConnected) return; m.disabled=false; paintMic();
+        say.innerHTML='<div class="note"><b>剛剛說的還在，只是沒送出去。</b><div class="two"><button type="button" id="again2">再送一次</button>'+(id?'<button type="button" id="mkey">用鍵盤的麥克風說</button>':'')+'</div></div>';
+        $('#again2').onclick=function(){ send(); }; if($('#mkey')) $('#mkey').onclick=function(){ kb=true; say.innerHTML=''; paintMic(); box.focus(); }; });
+    }
+  });
+}
+function stopTap(){ if(R){ if(!R.mr) return; clearInterval(tick); $('.mic span').textContent='等一下…'; R.stop(); } else stopMic(); }
+/* 網址加 ?rec=1：只測這支手機能不能連續錄音，聲音不送出去 */
+function drawRec(){
+  document.getElementById('nav').hidden=true; main.innerHTML='<h1>錄音測試</h1><p>說一句，按停，再錄下一句。<b>一共錄 5 次</b>，再按播放聽聽看。</p><button class="mic" type="button" id="go5">'+MIC+'<span>按一下，開始說</span></button><div class="say" role="status"></div><div id="list"></div><p class="hint">聲音只留在這支手機，離開就沒了。</p>';
+  var n=0, b=$('#go5'), l=$('#list'); if(!canRec()){ $('.say').textContent='這個畫面不能錄音，請用 Safari 打開。'; b.disabled=true; return; }
+  b.onclick=function(){ if(R){ if(R.mr) R.stop(); return; } b.querySelector('span').textContent='正在開麥克風…'; var t=Date.now(), w=setInterval(function(){ if(!R) return clearInterval(w); if(R.mr){ clearInterval(w); b.classList.add('on'); b.querySelector('span').textContent='說完，按這裡'; } },100);
+    recOpen(function(err,blob){ n++; b.classList.remove('on'); b.querySelector('span').textContent='錄第 '+(n+1)+' 次'; var d=document.createElement('div'); d.className='note'; d.innerHTML='<b>第 '+n+' 次：'+(err?'✗ '+esc(err):'✓ 錄到了')+'</b><small>'+Math.round((Date.now()-t)/1000)+' 秒｜'+Math.round(blob.size/1024)+' KB｜'+esc(blob.type)+'</small>'; if(!err){ var au=document.createElement('audio'); au.controls=true; au.style.width='100%'; au.src=URL.createObjectURL(blob); d.appendChild(au); } l.insertBefore(d,l.firstChild); }); };
 }
 function keep(id,val){ S.a[id]=val; save(); risk(val); }
 function risk(val){ var n=$('#risk'); if(n) n.hidden=!MusePrompt.RISK.test(val||''); }
@@ -462,10 +500,11 @@ function risk(val){ var n=$('#risk'); if(n) n.hidden=!MusePrompt.RISK.test(val||
 /* ---------- 畫面 ---------- */
 function draw(){
   sync(); typed=false; stopMic(); hush(); window.scrollTo(0,0);
+  if(ps.has('rec')) return drawRec();
   var i=S.i, nav=document.getElementById('nav'); nav.hidden=false; back.hidden=i<0; next.disabled=false;
   document.getElementById('prog').textContent=i<0?'臉書小幫手':i<Q.length?Q[i].in+'　'+(i+1)+' / '+Q.length:i===Q.length?'最後看一次':'完成了';
   document.getElementById('bar').style.width=Math.max(0,Math.min(100,i/Q.length*100))+'%';
-  if(i<0){ next.textContent='開始'; main.innerHTML='<h1>先想好您的頻道，<br>再開始發文</h1><p>填完馬上看到：您的頻道講什麼、講給誰聽，還有 30 天要發什麼。</p><p>大部分用按的，幾題用說的。填到一半離開，下次會接著填。</p>'+(!canTalk()&&inApp&&!framed?'<button class="mic go2" type="button" id="br">'+MIC+'<span>先換到能錄音的畫面</span></button><div class="say" role="status"></div><p class="hint">您現在的畫面不能錄音。按上面換過去，就可以用說的。</p>':'<h2>先試一下錄音</h2><p>按綠色按鈕，說「你好」。看到字就可以開始。</p><button class="mic" type="button" id="tr">'+MIC+'<b class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><span></span></button><div class="say" role="status"></div><textarea hidden readonly aria-label="試錄音聽到的字"></textarea>')+'<p class="hint">我們不會跟您要臉書密碼。</p>'; if($('#br')) $('#br').onclick=goBrowser; if($('#tr')){ paintMic(); $('#tr').onclick=function(){ if(on) return endMic(); $('textarea').value=''; startMic(''); }; } return; }
+  if(i<0){ next.textContent='開始'; main.innerHTML='<h1>先想好您的頻道，<br>再開始發文</h1><p>填完馬上看到：您的頻道講什麼、講給誰聽，還有 30 天要發什麼。</p><p>大部分用按的，幾題用說的。填到一半離開，下次會接著填。</p>'+(kb?'<p>要說話的那幾題，會教您用鍵盤上的麥克風。</p>':!canTalk()&&inApp&&!framed?'<button class="mic go2" type="button" id="br">'+MIC+'<span>先換到能錄音的畫面</span></button><div class="say" role="status"></div><p class="hint">您現在的畫面不能錄音。按上面換過去，就可以用說的。</p>':'<h2>先試一下錄音</h2><p>按綠色按鈕，說「你好」。看到字就可以開始。</p><button class="mic" type="button" id="tr">'+MIC+'<b class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b><span></span></button><div class="say" role="status"></div><textarea hidden readonly aria-label="試錄音聽到的字"></textarea>')+'<p class="hint">我們不會跟您要臉書密碼。'+(useCloud()?'您說的話會送到 Google 變成文字，我們不留錄音檔。':'')+'</p>'; if($('#br')) $('#br').onclick=goBrowser; if($('#tr')){ paintMic(); $('#tr').onclick=function(){ if(on) return stopTap(); $('textarea').value=''; startMic(''); }; } return; }
   if(i<Q.length) return drawQ(Q[i]);
   if(i===Q.length) return drawSum();
   drawDone();
@@ -480,7 +519,7 @@ function drawQ(q){
     if(q.other) h+='<div id="oth" style="margin-top:14px"'+(needOther(a)?'':' hidden')+'><input aria-label="'+q.other+'" placeholder="'+q.other+'" maxlength="40" value="'+esc(S.a[q.id+'Name'])+'"></div>'; }
   main.innerHTML=h+'<p class="err" role="alert"></p>';
   $('.hear').onclick=function(){ stopMic(); speak(q.p+'。'+(q.s?q.s+'。':'')+(q.h||'')+(q.o?'。'+q.o.map(function(o){return q.label?q.label(o[0]):o[0];}).join('，'):'')); };
-  if(q.type==='text'){ paintMic(); risk(a); $('.mic').onclick=function(){ on?endMic():startMic(q.id); }; $('textarea').oninput=function(){ keep(q.id,this.value); }; $('#type').onclick=function(){ typed=true; paintMic(); $('textarea').focus(); }; $('#redo').onclick=function(){ $('textarea').value=''; keep(q.id,''); typed=false; canTalk()?startMic(q.id):(typed=true,paintMic(),$('textarea').focus()); }; }
+  if(q.type==='text'){ paintMic(); risk(a); $('.mic').onclick=function(){ on?stopTap():startMic(q.id); }; $('textarea').oninput=function(){ keep(q.id,this.value); }; $('#type').onclick=function(){ typed=true; paintMic(); $('textarea').focus(); }; $('#redo').onclick=function(){ $('textarea').value=''; keep(q.id,''); typed=false; canTalk()?startMic(q.id):(typed=true,paintMic(),$('textarea').focus()); }; }
   if(q.type==='tel') $('input').oninput=function(){ S.a[q.id]=this.value; save(); };
   if(q.type==='days') return bindDays();
   main.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){
