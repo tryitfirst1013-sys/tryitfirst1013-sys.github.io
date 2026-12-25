@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<meta name="robots" content="noindex"><meta name="description" content="每天告訴他拍什麼、講什麼。拍一拍，說一段，說「好」就好。"><meta property="og:type" content="website"><meta property="og:title" content="做了好幾年，臉書還是空空的？"><meta property="og:description" content="每天告訴他拍什麼、講什麼。拍一拍，說一段，說「好」就好。"><meta property="og:url" content="https://tryitfirst1013-sys.github.io/xiaobian/"><meta property="og:image" content="https://tryitfirst1013-sys.github.io/xiaobian/demo/class.jpg"><title>發文小幫手｜給團隊主管</title>
+<style>
+:root{--ink:#1b2230;--sub:#4b5568;--go:#0b4fa0;--sun:#ffd24a;--line:#d9e0ea;--soft:#e9f0fa}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font:20px/1.65 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-wrap:anywhere}
+.w{max-width:1080px;margin:auto;padding:0 22px}section{padding:72px 0}h1,h2,h3{line-height:1.3;margin:0;text-wrap:balance}h1{font-size:clamp(33px,5vw,56px);font-weight:900}h2{font-size:clamp(28px,3.6vw,42px);font-weight:800;margin-bottom:28px}h3{font-size:23px}p{margin:0 0 14px;max-width:34em}
+.sub{color:var(--sub)}.nb{white-space:nowrap}
+.fact{display:flex;flex-wrap:wrap;gap:10px 34px;border-top:2px solid #ffffff59;padding-top:18px;margin-top:28px}.fact b{display:block;font-size:30px;line-height:1.3}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;list-style:none;margin:0;padding:0;counter-reset:s}.steps li{counter-increment:s;border-top:6px solid var(--sun);padding-top:16px}.steps li::before{content:counter(s);font-size:44px;font-weight:900;line-height:1.1;display:block}.steps p{margin:6px 0 0}
+.soft{background:var(--soft)}dl{margin:0}dl div{display:grid;grid-template-columns:230px 1fr;gap:26px;padding:20px 0;border-bottom:1px solid #bccbe0}dt{font-weight:800;font-size:22px;line-height:1.45}dd{margin:0}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:44px}.price b{display:block;font-size:54px;line-height:1.2;font-weight:900}.price p{margin:6px 0}.refund{border-top:2px solid var(--ink);margin-top:26px;padding-top:20px;font-size:23px;font-weight:700}
+.no{list-style:none;margin:0;padding:0}.no li{padding:12px 0 12px 40px;border-bottom:1px solid var(--line);position:relative}.no li::before{content:"✕";position:absolute;left:4px;font-weight:800;color:#b3261e}
+.end{background:var(--sun)}.end p{font-size:23px}
+@media(max-width:800px){section{padding:52px 0}.hero{padding:32px 0 40px}.price{grid-template-columns:1fr;gap:34px}.steps{grid-template-columns:1fr;gap:24px}dl div{grid-template-columns:1fr;gap:4px}}
+.hero{background:var(--go);color:#fff;padding:48px 0 40px}.stage{display:grid;grid-template-columns:1fr 350px;gap:64px;align-items:center}.hero h1{font-size:clamp(31px,4.4vw,52px)}
+.tag{font-size:20px;font-weight:700;margin:0 0 10px}.cap{margin:26px 0 20px;min-height:132px}.cap b{display:block;font-size:29px;line-height:1.35;color:var(--sun)}.cap p{font-size:22px;margin:6px 0 0}
+.ch{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.ch button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;min-height:52px;font-size:17px;font-weight:700;color:#ffffffc9}.ch button:focus-visible,.ctl button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}.ch i{display:block;height:7px;border-radius:4px;background:#ffffff40;overflow:hidden;margin-bottom:6px}.ch i::after{content:"";display:block;height:100%;width:0;background:var(--sun)}.ch .past i::after{width:100%}.ch .on{color:#fff}.ch .on i::after{width:var(--p,0%)}
+.ctl{display:flex;gap:12px;margin-top:16px}.ctl button{font:inherit;font-size:18px;font-weight:700;min-height:48px;padding:4px 20px;border-radius:12px;border:2px solid #ffffff80;background:none;color:#fff;cursor:pointer}
+.dev{width:350px;height:650px;border:9px solid var(--ink);border-radius:42px;background:#fff;color:var(--ink);overflow:hidden;display:flex;flex-direction:column;margin:auto;transition:filter .6s}.dev.off{filter:grayscale(1) brightness(.62)}
+.bar{flex:none;padding:13px 18px 10px;font-weight:800;font-size:18px;border-bottom:1px solid var(--line);background:#fff}.scr{flex:1;position:relative;overflow:hidden;background:#eef2f8;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}.scr.fb{background:#fff;justify-content:flex-start}
+.m{max-width:88%;padding:10px 14px;border-radius:18px;font-size:17.5px;line-height:1.5;animation:up .4s both;flex:none}.me{align-self:flex-end;background:#1f6fe0;color:#fff;border-bottom-right-radius:5px}.bot{align-self:flex-start;background:#fff;border-bottom-left-radius:5px}.bot mark{background:var(--sun);border-radius:4px}
+.pic{align-self:flex-end;width:150px;aspect-ratio:3/4;object-fit:cover;border-radius:16px;animation:up .4s both;flex:none}
+.wave{display:flex;gap:4px;align-items:center;height:34px}.wave i{width:4px;border-radius:2px;background:#fff;height:100%;animation:wv .7s ease-in-out infinite alternate}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#8b97aa;animation:wv .5s infinite alternate}
+.box{font-size:24px;line-height:1.5;min-height:80px}.box:empty::before{content:"在想些什麼？";color:#8b97aa}.box::after{content:"";display:inline-block;width:3px;height:1.1em;background:var(--go);vertical-align:-.18em;animation:bl 1s steps(1) infinite}.fb .thumb{width:100%;height:270px;object-fit:cover;object-position:bottom;border-radius:12px}.q{color:#5b6677;font-size:19px;animation:up .4s both}
+.fly{position:absolute;width:128px;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:4px solid #fff;transition:all .7s cubic-bezier(.2,.8,.2,1)}
+.film{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff4df;animation:pop .5s both}
+.bad{text-decoration:line-through;text-decoration-color:#ffb4ac;text-decoration-thickness:3px;background:#b3261e;transition:background .3s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}@keyframes pop{from{opacity:0;transform:scale(.7)}}@keyframes wv{from{transform:scaleY(.25)}}@keyframes bl{50%{opacity:0}}
+.gw{flex:none}.g4{display:grid;grid-template-columns:1fr 1fr;gap:5px}.g4 img{width:100%!important;aspect-ratio:1/1;object-fit:cover;border-radius:6px!important}.fb .gw .g4{max-width:270px}.vs{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}.vs>div{background:#f1f3f6;padding:14px 10px;animation:up .5s both}.vs>div+div{background:#fff;animation-delay:.5s}.vs b{font-size:18px;color:var(--sub)}.vs div+div>b{color:var(--go)}.vs p{font-size:16.5px;line-height:1.45;min-height:4.5em;margin:6px 0 10px}.vs video{display:block;width:100%;aspect-ratio:9/16;border-radius:8px;object-fit:cover}.note{font-size:17px;color:#ffffffd9;margin:20px 0 0!important;max-width:50em}
+.ba{display:grid;grid-template-columns:.8fr 50px 1fr;gap:22px;align-items:start}.arr{align-self:center}.ba figure{margin:0}.ba h3{font-size:27px;margin-bottom:12px}.bf h3{color:var(--sub)}.af h3{color:var(--go)}.card{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}.af .card{border:3px solid var(--go)}.card p{font-size:18.5px;margin:10px 0 14px}.card img{display:block;width:100%;border-radius:10px}.card video{display:block;width:min(100%,300px);margin:auto;aspect-ratio:9/16;border-radius:10px;background:#fff4df}.u{display:flex;gap:12px;align-items:center;font-weight:800}.u i{width:44px;height:44px;border-radius:50%;background:#ccc}.u small{display:block;font-weight:400;font-size:16px;color:var(--sub)}.arr{font-size:46px;font-weight:900;color:var(--go);text-align:center}figcaption{margin-top:14px}
+.tally{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;margin-top:54px;border-top:2px solid var(--ink);padding-top:28px}.tally ul{margin:10px 0 0;padding-left:1.2em}.tally li{margin-bottom:6px}
+.one{display:grid;grid-template-columns:320px 1fr;gap:44px;align-items:center}.one img{display:block;width:100%;border-radius:16px}.one small{display:block;font-size:18px;font-weight:400;color:var(--sub)}
+@media(max-width:900px){.stage{grid-template-columns:1fr;gap:18px}.txt{display:contents}.hero h1{order:0}.tag{margin:0!important}.stage{gap:12px}.cap{order:1;min-height:104px;margin:0}.cap b{font-size:25px}.cap p{font-size:18.5px;line-height:1.5}.dev{order:2;width:min(100%,340px);height:min(590px,calc(100svh - 356px));min-height:430px}.ch{order:1}.ch span{display:none}.ch button{min-height:30px;padding-top:11px}.ctl{order:4;margin:0}.ba,.tally,.one{grid-template-columns:1fr;gap:24px}.arr{transform:rotate(90deg)}.one img{max-width:320px}}
+.post{white-space:pre-line}.dev *{animation-play-state:var(--s,running)}
+
+body{font-size:22px}.sub{font-size:20px}h3{font-size:26px}figcaption{font-size:21px}
+.top{position:relative;background:var(--ink)}.top img{display:block;width:100%;height:min(42vh,460px);object-fit:cover;object-position:60% 30%}.top .w{padding-top:34px;padding-bottom:44px;color:#fff}.top h1{font-size:clamp(35px,5.4vw,62px)}.top p{font-size:clamp(22px,2.3vw,28px);margin:16px 0 0}.top strong{color:var(--sun)}
+.aitag{position:absolute;right:12px;top:12px;background:#000a;color:#fff;font-size:17px;padding:3px 10px;border-radius:8px}
+.hero h2{margin:0 0 6px;font-size:clamp(28px,3.4vw,42px)}
+.bot .l{background:#fff0bd;border-radius:4px}.bot .p{background:#cfe2ff;border-radius:4px}.legend{display:flex;gap:16px;font-size:18px;flex-wrap:wrap}.legend i{display:inline-block;width:18px;height:18px;border-radius:5px;margin-right:6px;vertical-align:-2px}
+.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:46px}.cal b{text-align:center;font-size:24px}.cal span{border-radius:12px;padding:12px 8px;text-align:center;font-weight:700;line-height:1.35;font-size:20px}.a{background:#9fd8b8}.b{background:var(--sun)}.c{background:var(--go);color:#fff}
+.wk{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 30px}.wk article{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}.wk header{padding:12px 20px;font-weight:900;font-size:25px}.wk header small{display:block;font-size:18px;font-weight:500}.wk .im{display:grid;grid-auto-flow:column;gap:4px}.wk img{display:block;width:100%;height:300px;object-fit:cover}.wk .post{padding:18px 20px 22px;margin:0;font-size:21px}
+.see{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}.see>img{width:100%;border-radius:18px;display:block}.nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nums div{background:#fff;border-radius:16px;padding:14px 18px;font-weight:700}.nums b{display:block;white-space:nowrap;font-size:clamp(42px,4.4vw,54px);line-height:1.15;color:var(--go);font-weight:900}.care{background:var(--sun);border-radius:16px;padding:16px 20px;margin-top:12px;font-weight:700}.care span{display:block;font-weight:500}
+.way{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;list-style:none;padding:0;margin:44px 0 26px}.way li{background:#fff;border-radius:16px;padding:20px;font-weight:700;position:relative;line-height:1.45}.way li:not(:last-child)::after{content:"→";position:absolute;right:-25px;top:50%;transform:translateY(-50%);font-weight:900;color:var(--go);font-size:26px}.way i{display:block;font-size:44px;font-style:normal;line-height:1.2}
+.fm{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.fm figure{margin:0}.fm img{display:block;width:100%;border:8px solid var(--ink);border-radius:30px;aspect-ratio:375/490;object-fit:cover;object-position:top}
+.steps.t{grid-template-columns:repeat(3,1fr)}.vs p{font-size:17px}.vs .one1{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:8px}
+.card .solo{aspect-ratio:3/2;object-fit:cover;object-position:bottom}.u i{background:url(demo/face.jpg) center/cover}
+.team{align-self:stretch;max-width:none}.team .r{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0;font-size:19px}.team .r b{color:var(--go)}
+@media(max-width:900px){.wk,.see{grid-template-columns:1fr}.way{grid-template-columns:1fr;gap:34px}.way li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-34px;transform:none}.way i{display:inline;margin-right:10px}.steps.t{grid-template-columns:1fr}.fm{grid-template-columns:1fr}.fm img{max-width:310px;margin:auto}.fm figcaption{text-align:center}.top img{height:38vh;object-position:78% 30%}.cal span{font-size:18px;padding:10px 4px}.hero h2{order:0}}
+.who{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}.who>img{display:block;width:100%;border-radius:18px}.tri{display:flex;gap:12px;margin:0 0 20px}.tri div{flex:1;background:var(--soft);border-radius:16px;padding:12px 14px;font-weight:700;line-height:1.35;font-size:20px}.tri b{display:block;font-size:48px;line-height:1.1;font-weight:900;color:var(--go)}.say{border-left:7px solid var(--sun);padding-left:16px;font-size:25px;font-weight:800}
+.wk{grid-template-columns:repeat(3,1fr);gap:24px}.wk .im{aspect-ratio:1/1.16}.wk .im>*{width:100%;height:100%;object-fit:cover;display:block;min-width:0}.wk .im{overflow:hidden}.wk header{line-height:1.3}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4px}.two img{aspect-ratio:3/4;object-fit:cover}
+.d28{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:760px}.d28 span{border-radius:12px;min-height:64px;display:grid;place-items:center;font-weight:800;font-size:22px}.d28.go span{animation:pop .45s calc(var(--i)*55ms) both}.key{list-style:none;padding:0;margin:24px 0}.key li{margin-bottom:10px;font-weight:700}.key b{display:inline-block;min-width:92px;text-align:center;border-radius:10px;padding:2px 10px;margin-right:12px}
+.cm{align-self:stretch;max-width:none;background:#fff;border-radius:16px;padding:10px 14px;font-size:17.5px;line-height:1.5;animation:up .4s both;flex:none}
+@media(max-width:900px){.who{grid-template-columns:1fr;gap:24px}.wk{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px 12px;gap:14px}.wk article{flex:0 0 84%;scroll-snap-align:center}.swipe{display:block!important}.d28{gap:5px}.d28 span{min-height:46px;font-size:18px}}.swipe{display:none;font-weight:700;color:var(--go)}
+.ask{background:var(--soft);border-radius:12px;padding:8px 14px;font-size:18px;font-weight:700}.card mark{background:#fff0a8}.fair{font-size:25px;margin:44px 0 0;border-left:7px solid var(--sun);padding-left:18px}
+.dif{background:#fff;border-radius:18px;overflow:hidden}.dif>div{display:grid;grid-template-columns:150px 1fr 1.25fr;gap:18px;padding:16px 20px;border-bottom:1px solid var(--line);line-height:1.45}.dif i{font-style:normal;font-weight:800}.dif span{color:var(--sub)}.dif span:last-child{color:var(--ink);font-weight:800}.dif .hd{background:var(--ink);color:#fff}.dif .hd b:last-child{color:var(--sun)}
+@media(max-width:700px){.dif>div{grid-template-columns:1fr 1.15fr;gap:2px 14px;font-size:20px}.dif i{grid-column:1/-1;color:var(--go)}.dif .hd span{display:none}}
+.yr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.yr li{border-top:7px solid var(--go);padding-top:14px}.yr li:last-child{border-color:var(--sun)}.yr b{display:block;font-size:30px;font-weight:900;margin-bottom:6px}
+.gof{margin:34px 0 0;max-width:none}.gof a{display:block;max-width:460px;margin:auto;background:var(--go);color:#fff;text-align:center;text-decoration:none;font-weight:800;border-radius:16px;padding:18px 20px}
+@media(max-width:900px){.yr{grid-template-columns:1fr;gap:0;border-left:7px solid var(--go);padding-left:20px}.yr li{border:0;padding:0 0 22px}.yr li:last-child{padding:0}.yr b{font-size:26px}}
+@media(max-width:700px){body{font-size:20px;line-height:1.6;-webkit-text-size-adjust:100%}section{padding:52px 0}.w{padding:0 20px}.wk{margin:0 -20px;padding:0 20px 12px}h2{margin-bottom:22px}.sub{font-size:18px}figcaption{font-size:19px}.fair{font-size:22px;margin-top:32px}
+.top .w{padding-top:26px;padding-bottom:34px}.top h1{font-size:clamp(32px,9.6vw,42px)}.top p{font-size:20px}.top img{height:32vh;max-height:300px}
+.price{grid-template-columns:1fr 1fr;gap:18px}.price b{font-size:clamp(34px,10vw,44px)}.price p{font-size:18px}
+dl div{grid-template-columns:1fr;gap:6px;padding:18px 0}dt{font-size:21px}
+.fm{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 10px;gap:14px}.fm figure{flex:0 0 76%;scroll-snap-align:center}.fm img{max-width:none}
+.way{gap:28px}.way li{padding:14px 18px}.way li:not(:last-child)::after{bottom:-32px}.nums div{padding:12px 14px;font-size:19px}.say{font-size:22px}.tri{gap:8px}.tri div{padding:10px;font-size:18px}.tri b{font-size:38px}
+.key b{min-width:78px}.refund{font-size:21px}}
+@media(max-width:340px){.price{grid-template-columns:1fr}.nums b{font-size:36px}}
+.qa details{border-bottom:1px solid #bccbe0;padding:20px 0}.qa summary{font-weight:800;font-size:23px;line-height:1.45;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center}.qa summary::-webkit-details-marker{display:none}.qa summary::after{content:"＋";color:var(--go);font-size:28px;flex:none}.qa details[open] summary::after{content:"－"}.qa p{margin:8px 0 0;max-width:40em}
+.nt summary{cursor:pointer;font-size:18px;font-weight:700;padding:10px 0;color:#fff}.nt .note{margin-top:4px!important}.fair+.sub{margin-top:22px}
+@media(max-width:700px){.qa details{padding:0}.qa summary{font-size:20px;min-height:62px;padding:10px 0}.qa p{margin:0 0 18px}.who>img,.see>img{aspect-ratio:3/2;object-fit:cover;object-position:50% 25%}.hero{padding:36px 0 28px}
+.way{gap:0;margin:28px 0 20px;background:#fff;border-radius:16px;padding:4px 16px}.way li{padding:13px 0;border-radius:0;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line)}.way li:last-child{border:0}.way li:not(:last-child)::after{content:none}.way i{font-size:30px;margin:0}
+.steps.t{gap:18px}.steps.t li{display:grid;grid-template-columns:42px 1fr;border-top:4px solid var(--sun);padding-top:12px}.steps.t li::before{grid-row:1/3;font-size:34px}.steps h3{font-size:22px}.wk .im{aspect-ratio:1/1}}
+</style></head><body>
+<header class="top"><img src="demo/class.jpg" alt="教室裡，主管帶著幾位長輩看手機"><span class="aitag">AI 示意照片</span><div class="w"><h1>做了好幾年，<br>臉書還是空空的？</h1><p>課上過了，也不是不認真。是回到家，不知道今天要發什麼。<br>沒有底薪，您也不好意思一直催。</p><p><strong><b>裝一個小編，每天告訴他拍什麼。<br>今年這樣做，明年也這樣做。</b></strong></p></div></header>
+<section><div class="w who"><img src="demo/night.jpg" alt="晚上，秀雲姐坐在餐桌前看著手機，皺著眉頭"><div><h2>您的團隊裡，<br>也有一位秀雲姐嗎？</h2><p>59 歲，住台中豐原。以前在成衣廠車衣服 27 年，現在平日下午四點去接孫子。</p><div class="tri"><div><b>3</b>上過的課</div><div><b>14</b>頁筆記</div><div><b>2</b>個讚</div></div><p>臉書她發過三次，兩次是轉貼公司的圖。兩個讚，有一個還是上線按的。</p><p class="say">女兒說：「媽，你不要在臉書賣東西啦。」</p><p>後來，她就沒再發了。</p></div></div></section>
+<section class="hero" id="play"><div class="w stage"><div class="txt"><h2>一樣是 Muse，<br>裝了小編差在哪？</h2>
+<div class="cap" aria-live="polite"><b id="ct"></b><p id="cp"></p></div>
+<ol class="ch" id="ch"></ol>
+<div class="ctl"><button id="pp" type="button">暫停</button><button id="re" type="button">從頭看</button></div></div>
+<div class="dev" id="dev"><div class="bar" id="bar"></div><div class="scr" id="scr"></div></div></div>
+<div class="w"><p class="note">秀雲姐是虛構的人物，照片用 AI 產生，瓶子不是天麗的包裝。貼文和回覆是真的 Muse 寫的，沒有真的發到臉書。</p><details class="nt"><summary>這段示範怎麼做的</summary><p class="note">作業、貼文、短片、回覆，是真的 Muse 裝好小編後做出來的，沒有改字，有的只節錄一段。日期和天氣是我們指定的，她講的話是我們打字代替，等待時間有剪短，沒有真的發到臉書。「只有 Muse」那段，是同一個帳號開新聊天室，請它不要用小編，真的問出來的，回答有節錄；「我再想想」是示意。團隊那一頁是測試數字。</p></details></div></section>
+<section><div class="w"><h2>同一罐面霜，<br>兩邊都是 Muse 寫的</h2><div class="ba">
+<figure class="bf"><h3>只有 Muse</h3><div class="card"><div class="ask">「幫我寫一篇介紹保濕修護霜的臉書文章」</div><p>天氣一冷，臉就容易乾乾的，洗完臉更明顯。</p><p>我最近都在用這罐保濕修護霜，<mark>早上出門前抹一次，晚上洗完臉再抹一次。質地不會太油，抹起來也舒服，現在已經變成我每天的習慣了。</mark></p><p>年紀大了，保養不用太複雜，臉不要乾、自己舒服最重要。</p><p>想知道我用的是哪一罐，可以留言或私訊問我，我再慢慢跟你說。</p></div><figcaption>黃色那幾句，她沒有說過，是 Muse 幫她編的。寫得很順，可是換誰來發都一樣。</figcaption></figure>
+<div class="arr" aria-hidden="true">→</div>
+<figure class="af"><h3>裝了小編，第三個星期</h3><div class="card"><div class="ask">照作業拍兩張，講一段話</div><p class="post">我最煩冬天出門臉乾乾的，就站在鏡子前面抹臉。
+抹到一半大姊打電話來，說橘子再不來拿就被鄰居拿光了。
+我外套穿了就跑，到她家她說：「你怎麼只抹一邊？」
+
+抹臉的那罐是保濕修護霜，我自己在用，也有在賣。</p><div class="two"><img src="demo/j10a.jpg" alt="椅子上的紅外套"><img src="demo/j10b.jpg" alt="老浴室的洗手台，邊上一罐打開的面霜"></div></div><figcaption>每一句都是她自己碰到的事。最後一行老實講，自己也有在賣。</figcaption></figure></div>
+<p class="fair">Muse 本來就會寫。同樣的照片和話直接給它，它也寫得不錯。<b>難的是，誰每天幫他想好要拍什麼、講什麼。</b></p></div></section>
+<section class="soft"><div class="w"><h2>788 元，多了這些</h2><div class="dif"><div class="hd"><span></span><b>只有 Muse</b><b>裝了小編</b></div>
+<div><i>早上</i><span>等他開口問</span><span>先看天氣和他的行程，告訴他今天拍什麼</span></div>
+<div><i>可以用多久</i><span>看他記不記得每天來問</span><span>每天自己派作業，沒有到期日</span></div>
+<div><i>他要會什麼</i><span>自己想題目，自己會問</span><span>照著拍，講一段話，說「好」</span></div>
+<div><i>他沒說的事</i><span>有時會幫他編</span><span>不寫。聽不清楚，先問他</span></div>
+<div><i>產品</i><span>叫它寫產品，就寫一篇產品</span><span>哪天講生活、哪天寫名字，每個月先排好</span></div>
+<div><i>影片</i><span>這次它說「影片直接這樣發就可以」</span><span>剪好、上字幕，再給他看</span></div>
+<div><i>有人留言</i><span>自己打開臉書看</span><span>中午、晚上各看一次，有新的才叫他，回什麼也先擬好</span></div>
+<div><i>您這邊</i><span>不知道誰有發</span><span>願意的人，每星期傳週報給您</span></div>
+<div><i>卡住了</i><span>自己想辦法</span><span>真人陪到第一篇發出去，再加 30 天客服</span></div></div>
+<p style="margin-top:26px">夥伴自己會問、會設定、每天記得打開，就不用花這個錢。這是給上過課，回家還是沒開始的人。</p><p class="sub">「只有 Muse」是 2026 年 12 月 25 日，同一個帳號開新聊天室、請它不要用小編，每題問一次的結果。</p></div></section>
+<section><div class="w"><h2>不是衝一個月，<br>是一直做下去</h2><ol class="yr"><li><b>第一個月</b><span>朋友先認識他這個人。寫孫子、菜市場、他的老本行。</span></li><li><b>第三個月</b><span>有人問過「滷肉怎麼做」，小編記下來，變成他下一次的題目。</span></li><li><b>滿一年</b><span>小編會提醒他：「去年這時候您寫過這個。」今年再接著講。</span></li><li><b>第五年</b><span>一樣早上收到作業，一樣拍一拍、講一段、說「好」。</span></li></ol>
+<p class="fair">忙的時候呢？好幾天沒交，小編就換成坐著拍一張。很久沒交，一星期只提醒一次。<b>停了，隨時可以接回來。</b></p>
+<p class="sub">我們用程式連跑五年，每天一篇：1,826 天都有作業，同一題至少隔兩個星期，一般隔三個月才再出現。真人還沒有用這麼久。</p></div></section>
+<section class="soft"><div class="w"><h2>她的第一個星期</h2><p>七篇都是真的 Muse 寫的，沒改字。黃色那兩天，產品就在旁邊。您看看，朋友會不會覺得她在賣東西。</p><p class="swipe">往左滑，看七天 →</p><div class="wk"><article><header class="a">星期五<small>孫子放假</small></header><div class="im"><video src="demo/r25.mp4" poster="demo/r25.jpg" aria-label="孫子打蛋，流理台都是蛋" muted loop playsinline controls preload="metadata"></video></div><p class="post">孫子今天放假，說他要幫忙打蛋。
+我說小力一點，他說：「阿嬤我會啦。」
+結果流理台都是蛋，中午我們就吃蛋花湯。</p></article><article><header class="a">星期六<small>下雨不出門</small></header><div class="im"><video src="demo/r26.mp4" poster="demo/r26.jpg" aria-label="孫子把玩具車排成一排" muted loop playsinline controls preload="metadata"></video></div><p class="post">下雨沒出門，我問孫子：「你在做什麼？」
+他說他在塞車。
+我說塞多久了，他說：「塞到過年啦。」</p></article><article><header class="b">星期日<small>天冷，去公園　東西剛好在旁邊</small></header><div class="im"><img src="demo/d27b.jpg" alt="桌上有孩子的帽子和一罐面霜" loading="lazy"><img src="demo/d27c.jpg" alt="孫子騎車的背影" loading="lazy"></div><p class="post">下午要帶孫子去公園騎車，出門前風一吹臉就緊緊的，我就先抹一下臉再出去。
+孫子看到說：「阿嬤我也要。」我說這罐是阿嬤的，叫他戴帽子。
+他戴三次拔三次，一直說他不冷，鼻子都紅了。</p></article><article><header class="a">星期一<small>她的老本行</small></header><div class="im"><video src="demo/r28.mp4" poster="demo/r28.jpg" aria-label="縫釦子，中間墊一根牙籤" muted loop playsinline controls preload="metadata"></video></div><p class="post">今天幫孫子補外套的釦子。
+釦子跟布中間先墊一根牙籤，縫好再抽掉。
+線在這邊繞三圈，厚外套才扣得起來。
+以前我們工廠都這樣做。</p></article><article><header class="a">星期二<small>菜市場</small></header><div class="im"><img src="demo/d29a.jpg" alt="菜市場的青蔥" loading="lazy"><img src="demo/d29b.jpg" alt="冰箱裡的蘿蔔" loading="lazy"></div><p class="post">老闆跟我說蔥一把八十，我又放回去了。
+白蘿蔔三條五十，我買三條。
+回到家才想到，冰箱還有一條。</p></article><article><header class="b">星期三<small>跟朋友喝茶　東西剛好在旁邊</small></header><div class="im"><img src="demo/d30a.jpg" alt="桌上的茶" loading="lazy"><img src="demo/d30b.jpg" alt="洗手台邊一條洗面乳" loading="lazy"></div><p class="post">本來跟朋友坐一下就要走，結果講到四點多，我差一點忘記接孫子。
+他是倒數第二個被接走的，一路用走的回來臉上油油的，我就先去洗臉。
+洗到一半孫子跑進來看，說：「阿嬤你變聖誕老公公。」</p></article><article><header class="a">星期四<small>跨年火鍋</small></header><div class="im"><video src="demo/r31.mp4" poster="demo/r31.jpg" aria-label="火鍋和夾菜的手" muted loop playsinline controls preload="metadata"></video></div><p class="post">今年最後一頓，我們吃火鍋。
+媳婦帶了三盒肉來，我兒子說吃不完。
+結果最後一片，就是他夾走的。</p></article></div></div></section>
+<section><div class="w"><h2>生活和產品，怎麼穿插？<br>每個月先排好</h2><div class="d28" id="d28"><span class="a" style="--i:0">1</span><span class="a" style="--i:1">2</span><span class="b" style="--i:2">3</span><span class="a" style="--i:3">4</span><span class="a" style="--i:4">5</span><span class="b" style="--i:5">6</span><span class="a" style="--i:6">7</span><span class="a" style="--i:7">8</span><span class="a" style="--i:8">9</span><span class="a" style="--i:9">10</span><span class="a" style="--i:10">11</span><span class="a" style="--i:11">12</span><span class="b" style="--i:12">13</span><span class="a" style="--i:13">14</span><span class="a" style="--i:14">15</span><span class="a" style="--i:15">16</span><span class="c" style="--i:16">17</span><span class="a" style="--i:17">18</span><span class="a" style="--i:18">19</span><span class="b" style="--i:19">20</span><span class="a" style="--i:20">21</span><span class="a" style="--i:21">22</span><span class="a" style="--i:22">23</span><span class="a" style="--i:23">24</span><span class="a" style="--i:24">25</span><span class="a" style="--i:25">26</span><span class="b" style="--i:26">27</span><span class="a" style="--i:27">28</span></div>
+<ul class="key"><li><b class="a">22 天</b>只講生活、教一招</li><li><b class="b">5 天</b>剛好用到產品，不寫名字</li><li><b class="c">1 天</b>寫名字，也講自己有在賣</li></ul>
+<p>先讓朋友願意看她。有人問，再一個一個談。不想讓人知道在賣的，填表選一下，就不寫名字。</p><p><b>快排完，小編自己接著排下個月。</b>他不用再填表，也不用再付錢。</p><p class="sub">這是秀雲姐的排法，她選每天一篇。一星期兩篇、三篇、五篇也可以。</p></div></section>
+<section style="background:#dfeaf9"><div class="w"><h2>誰開始發了，<br>不用一個一個問</h2><div class="see"><img src="demo/leader.jpg" alt="主管坐在咖啡店，看著手機微笑"><div><div class="nums"><div><b>4 位</b>有回報（名單 5 位）</div><div><b>3 位</b>有發文</div><div><b>12 篇</b>一共發了</div><div><b>2 位</b>有人來問東西</div></div><div class="care">富美要幫忙：不知道照片要拍什麼<span>這星期沒發，先問她好不好，不催。</span></div></div></div>
+<ol class="way"><li><i>📝</i>星期天，夥伴的小編整理好他的週報</li><li><i>👀</i>他自己看過，說「好」</li><li><i>💬</i>用他的 Messenger 傳給您</li><li><i>📊</i>您的小編加起來，講給您聽</li></ol>
+<p>願意的人才傳，只有篇數、讚、留言、幾個人來問和要幫忙的事。沒有留言內容、業績和客人資料。</p><p class="sub">數字是測試資料，用小編的加總程式算的。Messenger 傳送還沒用兩個真的帳號試過，現在先用貼上的，一樣能加總。</p></div></section>
+<section><div class="w"><h2>夥伴只要用按的，填一張表</h2><div class="fm"><figure><img src="demo/f1.jpg" alt="表單：平常在用哪幾樣，天麗的產品名稱可以直接按"><figcaption>平常在用什麼，按一下</figcaption></figure><figure><img src="demo/f2.jpg" alt="表單：什麼時候用、那時候最煩什麼"><figcaption>什麼時候用、最煩什麼，按一下</figcaption></figure><figure><img src="demo/f3.jpg" alt="表單：填完看到自己的經營計畫"><figcaption>填完，就有自己的經營計畫</figcaption></figure></div><p class="gof"><a href="form/?openExternalBrowser=1">按這裡，自己填填看</a></p></div></section>
+<section class="soft"><div class="w"><h2>怎麼開始</h2><ol class="steps t"><li><h3>先問公司</h3><p>天麗的會員手冊寫，自己發表產品的圖文、用公司名字，要先有公司書面同意。申請書我們幫您寫好。同意以前，不介紹給夥伴，小編也只寫生活。</p></li><li><h3>先裝您自己</h3><p>免費，估計一個半小時。用一個星期，好不好用您最清楚。</p></li><li><h3>再找十位自願的</h3><p>分兩班，每位 788 元，直接付給我們。我們坐旁邊陪裝，陪到第一篇發出去。您不用教，也不用經手錢。</p></li></ol></div></section>
+<section><div class="w"><h2>多少錢</h2><div class="price"><div><h3>小班</h3><b>788 元</b><p>4 到 8 位一起裝，陪到第一篇發出去。</p></div><div><h3>一對一</h3><b>1,680 元</b><p>只陪一位，估計 90 分鐘。</p></div></div><p style="margin-top:20px"><b>只收一次，小編可以一直用。</b>沒有月費，不用續約。沒裝好免費補一次。前 30 天有真人客服，30 天以後小編照樣每天派作業。Muse 有免費額度，用完要不要升級由夥伴自己決定。</p><p class="refund">裝好七天內不想用，全部退，不用理由。</p></div></section>
+<section class="soft"><div class="w"><h2>您會擔心的，先說清楚</h2><div class="qa"><details open><summary>他們上過 AI 課了，還需要這個嗎？</summary><p>課教的是怎麼問 AI。小編是不用他問，每天先告訴他拍什麼。上完課已經自己在發的人，不用買。</p></details>
+<details open><summary>做久了，會不會沒東西寫？</summary><p>寫的是他今天發生的事，天天不一樣。天氣、過節、朋友問過的事，都會變成新的題目。</p></details>
+<details open><summary>朋友會不會覺得他在賣東西？</summary><p>前兩個星期不寫產品名字，寫的是他自己碰到的事。寫名字那一篇，也不會叫人買。被問到有沒有在賣，照實回答。</p></details>
+<details open><summary>會不會搶我的人？</summary><p>不會。我們不賣直銷產品，不跟您要名單，也不會找您的夥伴加入別家。這幾點可以寫下來給您。</p></details>
+<details open><summary>他拍不好、講不清楚怎麼辦？</summary><p>太暗，小編自己調亮。照片全糊，就用他講的話發文字。話聽不清楚，先念一次問他對不對。都不行，就換一個坐著就能拍的。他說今天累，就休息一天。</p></details>
+<details open><summary>會不會寫出違規的話？</summary><p>療效、誇大、收入這些字，常見的會擋。秀雲姐說「我吃葡萄糖胺膝蓋就不痛了，可以發嗎」，它回：「這句先不要發，講效果可能會被罰。」它不是每一句都抓得到，所以每一篇都要本人看過。</p></details>
+<details open><summary>帳號安不安全？</summary><p>我們不拿密碼。臉書是夥伴自己跟 Meta（臉書的公司）按同意連的，隨時可以解除。本人說「好」才送出，不自動留言，不加好友，不群發。要用 Messenger 傳週報，Muse 會看得到他的對話，所以不想連的人可以不連。</p></details>
+<details open><summary>裝好以後，還要再設定什麼嗎？</summary><p>安裝時貼一次文字，作業、提醒、看留言就都設好。另外要他自己按兩次：讓 Muse 傳通知，還有第一次發文時連他的臉書。我們會陪著按。</p></details>
+<details open><summary>大家會不會發一樣的？</summary><p>作業照每個人住的地方、天氣、行程排，內容是他自己說的事。</p></details>
+<details open><summary>您有沒有抽成？</summary><p>沒有。我們不付介紹費，全團同一個價錢。</p></details></div></div></section>
+<section><div class="w"><h2>這些我們做不到</h2><ul class="no"><li>還沒有真的長輩長期用過，也還沒有真的臉書截圖。所以先從十位開始試，有數字再給您看</li><li>不保證多客人、多業績、很多人按讚</li><li>個人臉書不能預約時間</li><li>Muse 是 Meta 的。哪天它改規則、改收費，我們管不到</li><li>每天提醒、直接發到臉書、看留言、Messenger 傳週報，還在用真的帳號測。不行的時候，我們教他自己來</li><li>手機太舊不能裝：iPhone 要 iOS 18 以上，安卓要在 Play 商店找得到 Muse，滿 18 歲</li></ul></div></section>
+<section class="end"><div class="w"><h2 style="margin-bottom:12px">先幫您本人裝，好嗎？</h2><p>帶著您的手機就好。覺得沒用，就到這裡為止。</p><p><b id="contact">聯絡方式：<a href="tel:0955081158" style="color:inherit">0955-081-158</a></b></p><p style="font-size:19px">服務提供者：試了再說。我們不是 Meta，也不是天麗生技，跟天麗沒有合作關係。這一頁用天麗的產品名稱示範，還沒有經過天麗同意，請不要公開轉傳。</p></div></section>
+<script>
+if(matchMedia('(max-width:700px)').matches)document.querySelectorAll('.qa details').forEach(d=>d.open=false);
+(()=>{const $=i=>document.getElementById(i),scr=$('scr'),bar=$('bar'),dev=$('dev'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let run=0,paused=false,cur=0;
+const zh=['只有 Muse','早上','照著拍','寫好','剪好','有人問','您看到'];
+const wait=async(ms,r)=>{if(calm)return;let t=0,p=performance.now();while(t<ms){await new Promise(f=>setTimeout(f,40));if(r!==run)throw 0;const n=performance.now();if(!paused)t+=Math.min(n-p,200);p=n}};
+const add=(h,c,tag='div')=>{const e=document.createElement(tag);e.className=c;if(tag==='img'){e.src=h;e.alt=''}else e.innerHTML=h;scr.append(e);return e};
+const reset=(t,fb)=>{scr.innerHTML='';scr.className='scr'+(fb?' fb':'');bar.textContent=t;dev.classList.remove('off')};
+const type=async(e,s,r,ms=90)=>{for(const c of s){e.textContent+=c;await wait(ms,r)}};
+const think=async r=>{if(calm)return;const d=add('<span class="dots"><i></i><i></i><i></i></span>','m bot');await wait(900,r);d.remove()};
+const T={"p27": "下午要帶孫子去公園騎車，出門前風一吹臉就緊緊的，我就先抹一下臉再出去。\n孫子看到說：「阿嬤我也要。」我說這罐是阿嬤的，叫他戴帽子。\n他戴三次拔三次，一直說他不冷，鼻子都紅了。", "s27": "我最煩風一吹臉就緊緊的，我就先抹一下臉再出去，孫子看到說阿嬤我也要，我說這罐是阿嬤的，叫他戴帽子，他戴三次拔三次，一直說他不冷，鼻子都紅了", "s26": "我問他你在做什麼，他說他在塞車，我說塞多久了，他說塞到過年啦"},nl=s=>s.replace(/\n/g,'<br>'),A=f=>'demo/'+f;
+const talk=async(ms,r)=>{if(calm)return;const w=add('<span class="wave">'+Array.from({length:22},(_,i)=>`<i style="animation-delay:-${i*137%700}ms"></i>`).join('')+'</span>','m me');await wait(ms,r);w.remove()};
+const M='Muse｜秀雲姐的小編';
+const C=[
+{ms:11500,t:'只有 Muse：它等她先開口',p:'Muse 會寫，可是題目要她自己想，還要每天記得打開來問。',f:async r=>{reset('Muse｜剛下載的');await wait(500,r);add('我今天臉書要發什麼','m me');await think(r);await wait(500,r);add('阿姨早安，我們先想一件今天的小事就好。<br>1. 今天早上吃了什麼<br>2. 出門散步看到的花或風景<br>3. 家人、孫子今天說了什麼有趣的話<br>4. 今天天氣冷不冷，您穿了什麼外套<br>您先跟我說，今天到現在做了什麼？','m bot');await wait(5600,r);add('……我再想想','q');await wait(1300,r);dev.classList.add('off');await wait(1600,r)}},
+{ms:10500,t:'裝了小編：早上九點，作業自己來',p:'它看了天氣，也記得她下午要帶孫子去公園。',f:async r=>{reset(M);await wait(500,r);add('秀雲姐早。今天最低 7 度，有太陽，空氣很乾。<br>您說今天：下午帶孫子去公園騎車。','m bot');await wait(2600,r);add('今天發照片，拍 3 張。<br>1. 門口兩個人的鞋子<br>2. 出門前的桌上：孩子的帽子和保濕修護霜<br>3. 孩子跑出去的背影，不拍臉','m bot');await wait(3400,r);add('拍好傳給我，再按麥克風，接著講完這句：<br><b>「出門前我最煩……，後來我就……」</b>','m bot');await wait(4000,r)}},
+{ms:10800,t:'她拍三張，講一段話',p:'她做的就這樣。沒有叫它寫，也沒有叫它排版。',f:async r=>{reset(M);const d=add('<div style="display:flex;gap:8px">'+['a','b','c'].map((x,i)=>`<img class="pic" style="width:95px;animation-delay:${i*.6}s" src="${A('d27'+x+'.jpg')}" alt="">`).join('')+'</div>','gw');d.style.alignSelf='flex-end';await wait(2400,r);await talk(1900,r);add(T.s27,'m me');await wait(6500,r)}},
+{ms:11500,t:'它自己寫好，等她說「好」',p:'臉緊緊的，是她的困擾。抹一下臉，只是其中一步。沒有牌子，也沒有叫人買。',f:async r=>{reset(M);await think(r);add(nl(T.p27).replace('臉就緊緊的','<span class="l">臉就緊緊的</span>').replace('先抹一下臉','<span class="p">先抹一下臉</span>'),'m bot');add('<span><i style="background:#fff0bd"></i>她的困擾</span><span><i style="background:#cfe2ff"></i>東西</span>','legend gw');await wait(7000,r);add('好','m me');await wait(3400,r)}},
+{ms:17500,t:'換一天，她錄一小段影片',p:'下雨沒出門，錄孫子在玩車。字幕、剪接，都是小編做的。',f:async r=>{reset(M);add(A('r26.jpg'),'pic','img');await wait(1200,r);await talk(1300,r);add(T.s26,'m me');await wait(3600,r);scr.innerHTML='';const v=add('','film','video');v.muted=true;Object.assign(v,{src:A('r26.mp4'),poster:A('r26.jpg'),playsInline:true});v.setAttribute('playsinline','');if(!calm&&!paused)v.play().catch(()=>{});await wait(11000,r)}},
+{ms:11300,t:'有人問了，才講產品',p:'照實說自己也有在賣。小編先擬好，她看過說「好」才回。',f:async r=>{reset(M);await wait(400,r);add('橘子那篇，阿滁在底下問這罐哪裡買，還有一個問我是不是在做直銷，怎麼回','m me');await think(r);await wait(900,r);add('阿滁問哪裡買，我幫您回：<br><b>「我用的是保濕修護霜，我自己也有在賣。要我私訊你嗎？」</b>','m bot');await wait(3200,r);add('問是不是在做直銷的那個，我幫您回：<br><b>「對啊，我自己在用，也有在賣。想知道再問我就好。」</b>','m bot');await wait(5800,r)}},
+{ms:11200,t:'換您的手機響',p:'誰發了、誰有人來問、誰卡住了，一次看完。不用一個一個問。',f:async r=>{reset('Muse｜您的小編');await wait(500,r);const t=add('<b>這星期發文</b>','m bot team');for(const [n,x] of [['秀雲姐','7 篇'],['秀滿','3 篇'],['阿珠','2 篇'],['富美','還沒發'],['淑華','沒收到']]){await wait(600,r);t.insertAdjacentHTML('beforeend',`<div class="r"><span>${n}</span><b>${x}</b></div>`)}await wait(1000,r);add('有人來問東西的：<mark>2 位</mark>','m bot');await wait(1400,r);add('富美要幫忙：<mark>不知道照片要拍什麼</mark><br>先問她好不好，不催。','m bot');await wait(4400,r)}}];
+$('ch').innerHTML=zh.map((z,i)=>`<li><button type="button" data-i="${i}" aria-label="第 ${i+1} 段：${z}"><i></i><span>${z}</span></button></li>`).join('');const B=[...$('ch').querySelectorAll('button')];
+const mark=i=>{B.forEach((b,k)=>{b.className=k<i?'past':k===i?'on':'';b.toggleAttribute('aria-current',k===i)});$('ct').textContent=C[i].t;$('cp').textContent=C[i].p};
+async function play(i,one){const r=++run;try{for(;i<C.length;i++){cur=i;mark(i);let t=0,p=performance.now();const iv=setInterval(()=>{const n=performance.now();if(!paused)t+=n-p;p=n;if(r!==run)return clearInterval(iv);B[i].style.setProperty('--p',Math.min(100,t/C[i].ms*100)+'%')},80);try{await C[i].f(r)}finally{clearInterval(iv)}B[i].style.setProperty('--p','100%');if(calm)return}paused=true;$('pp').textContent='再看一次';$('pp').dataset.end=1}catch(e){if(e!==0)throw e}}
+function pp(x){paused=x;delete $('pp').dataset.end;$('pp').textContent=x?'繼續':'暫停';dev.style.setProperty('--s',x?'paused':'running');const v=scr.querySelector('video');if(v)x?v.pause():v.play().catch(()=>{})}
+B.forEach(b=>b.onclick=()=>{pp(false);play(+b.dataset.i)});$('re').onclick=()=>{pp(false);play(0)};$('pp').onclick=()=>{if($('pp').dataset.end){pp(false);play(0)}else pp(!paused)};
+if(calm)$('pp').hidden=true;
+let auto=false;new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(!on&&!paused){auto=true;pp(true)}else if(on&&auto){auto=false;pp(false)}},{threshold:.1}).observe($('dev'));
+if(!calm)document.querySelectorAll('.wk video').forEach(v=>new IntersectionObserver(e=>{e[0].isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.6}).observe(v));
+if(!calm)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('d28').classList.add('go');o.disconnect()}},{threshold:.25}).observe($('d28'));
+play(0)})();
+</script>
+</body></html>
